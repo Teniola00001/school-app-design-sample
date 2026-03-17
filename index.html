@@ -1,0 +1,2013 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CampusConnect — The Student Super-Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+/* ── ROOT TOKENS ─────────────────────────────────────── */
+:root {
+  --blue-950: #0a1628;
+  --blue-900: #0d2045;
+  --blue-800: #1a3a6e;
+  --blue-700: #1d4ed8;
+  --blue-600: #2563eb;
+  --blue-500: #3b82f6;
+  --blue-400: #60a5fa;
+  --blue-300: #93c5fd;
+  --blue-100: #dbeafe;
+  --blue-50:  #eff6ff;
+
+  --accent:   #06b6d4;
+  --accent2:  #8b5cf6;
+  --green:    #10b981;
+  --orange:   #f59e0b;
+  --red:      #ef4444;
+
+  --bg:         #f8faff;
+  --bg2:        #ffffff;
+  --bg3:        #f1f5fd;
+  --surface:    #ffffff;
+  --surface2:   #f1f5fd;
+  --border:     #e2e8f4;
+  --border2:    #cbd5e8;
+  --text-1:     #0f172a;
+  --text-2:     #334155;
+  --text-3:     #64748b;
+  --text-4:     #94a3b8;
+  --shadow-sm:  0 1px 3px rgba(15,23,42,.08),0 1px 2px rgba(15,23,42,.04);
+  --shadow-md:  0 4px 16px rgba(15,23,42,.10);
+  --shadow-lg:  0 12px 40px rgba(15,23,42,.14);
+  --shadow-xl:  0 20px 60px rgba(15,23,42,.18);
+  --radius:     14px;
+  --radius-lg:  20px;
+  --radius-xl:  28px;
+  --sidebar-w:  260px;
+  --topbar-h:   64px;
+  --transition: .2s cubic-bezier(.4,0,.2,1);
+}
+
+[data-theme="dark"] {
+  --bg:      #060d1a;
+  --bg2:     #0a1628;
+  --bg3:     #0f1e35;
+  --surface: #0f1e35;
+  --surface2:#162035;
+  --border:  #1e3050;
+  --border2: #243d63;
+  --text-1:  #f0f6ff;
+  --text-2:  #c8d9f0;
+  --text-3:  #8ba5c8;
+  --text-4:  #4a6a94;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,.3);
+  --shadow-md: 0 4px 16px rgba(0,0,0,.4);
+  --shadow-lg: 0 12px 40px rgba(0,0,0,.5);
+}
+
+/* ── RESET ───────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:15px}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text-1);line-height:1.6;overflow-x:hidden;transition:background var(--transition),color var(--transition)}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;font-family:inherit;border:none;outline:none}
+img{max-width:100%;display:block}
+ul{list-style:none}
+
+/* ── SCROLLBAR ───────────────────────────────────────── */
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--blue-300);border-radius:10px}
+
+/* ── TYPOGRAPHY ──────────────────────────────────────── */
+.font-display{font-family:'Syne',sans-serif}
+h1,h2,h3,h4,.h1,.h2,.h3{font-family:'Syne',sans-serif;line-height:1.2;color:var(--text-1)}
+
+/* ── LAYOUT ──────────────────────────────────────────── */
+.app-shell{display:flex;min-height:100vh}
+
+/* ── SIDEBAR ─────────────────────────────────────────── */
+.sidebar{
+  position:fixed;top:0;left:0;height:100vh;width:var(--sidebar-w);
+  background:var(--surface);border-right:1px solid var(--border);
+  display:flex;flex-direction:column;z-index:200;
+  transition:transform var(--transition),background var(--transition),border-color var(--transition);
+  overflow-y:auto;overflow-x:hidden;
+}
+.sidebar-logo{
+  padding:20px 22px 16px;display:flex;align-items:center;gap:10px;
+  border-bottom:1px solid var(--border);
+}
+.logo-icon{
+  width:38px;height:38px;border-radius:10px;
+  background:linear-gradient(135deg,var(--blue-600),var(--accent));
+  display:grid;place-items:center;flex-shrink:0;
+  box-shadow:0 4px 12px rgba(37,99,235,.3);
+}
+.logo-icon svg{width:20px;height:20px;fill:white}
+.logo-text{font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;color:var(--text-1)}
+.logo-text span{color:var(--blue-600)}
+
+.sidebar-section{padding:14px 12px 6px}
+.sidebar-section-label{font-size:.68rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--text-4);padding:0 10px;margin-bottom:6px}
+
+.nav-item{
+  display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;
+  color:var(--text-3);font-weight:500;font-size:.9rem;cursor:pointer;
+  transition:all var(--transition);position:relative;
+}
+.nav-item:hover{background:var(--bg3);color:var(--text-1)}
+.nav-item.active{background:linear-gradient(135deg,rgba(37,99,235,.12),rgba(6,182,212,.08));color:var(--blue-600)}
+.nav-item.active::before{content:'';position:absolute;left:0;top:20%;bottom:20%;width:3px;background:var(--blue-600);border-radius:0 3px 3px 0}
+.nav-icon{width:18px;height:18px;flex-shrink:0;opacity:.8}
+.nav-item.active .nav-icon{opacity:1}
+.nav-badge{
+  margin-left:auto;background:var(--red);color:white;font-size:.65rem;
+  font-weight:700;padding:1px 6px;border-radius:20px;min-width:18px;text-align:center;
+}
+.nav-badge.green{background:var(--green)}
+
+.sidebar-footer{margin-top:auto;padding:14px 12px;border-top:1px solid var(--border)}
+.user-card{
+  display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;
+  background:var(--bg3);cursor:pointer;transition:all var(--transition);
+}
+.user-card:hover{background:var(--border)}
+.avatar{
+  width:34px;height:34px;border-radius:50%;
+  background:linear-gradient(135deg,var(--blue-500),var(--accent2));
+  display:grid;place-items:center;font-weight:700;font-size:.85rem;
+  color:white;flex-shrink:0;position:relative;
+}
+.avatar-online::after{
+  content:'';position:absolute;bottom:1px;right:1px;width:8px;height:8px;
+  background:var(--green);border-radius:50%;border:2px solid var(--surface);
+}
+.user-info{flex:1;min-width:0}
+.user-name{font-size:.85rem;font-weight:600;color:var(--text-1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.user-role{font-size:.72rem;color:var(--text-4)}
+.wallet-chip{
+  display:flex;align-items:center;gap:4px;background:linear-gradient(135deg,var(--blue-600),var(--blue-700));
+  color:white;padding:3px 8px;border-radius:20px;font-size:.72rem;font-weight:600;
+}
+
+/* ── TOP BAR ─────────────────────────────────────────── */
+.topbar{
+  position:fixed;top:0;left:var(--sidebar-w);right:0;height:var(--topbar-h);
+  background:var(--surface);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;padding:0 24px;gap:16px;z-index:150;
+  transition:all var(--transition);
+}
+.topbar-title{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;color:var(--text-1);flex:1}
+.topbar-title span{color:var(--blue-600)}
+
+.search-bar{
+  display:flex;align-items:center;gap:8px;background:var(--bg3);border:1px solid var(--border);
+  border-radius:10px;padding:7px 14px;min-width:240px;transition:all var(--transition);
+}
+.search-bar:focus-within{border-color:var(--blue-500);box-shadow:0 0 0 3px rgba(59,130,246,.12)}
+.search-bar svg{width:15px;height:15px;color:var(--text-4);flex-shrink:0}
+.search-bar input{background:none;border:none;outline:none;font-family:inherit;font-size:.875rem;color:var(--text-1);width:100%}
+.search-bar input::placeholder{color:var(--text-4)}
+
+.topbar-actions{display:flex;align-items:center;gap:8px}
+.icon-btn{
+  width:38px;height:38px;border-radius:10px;background:var(--bg3);
+  display:grid;place-items:center;border:1px solid var(--border);
+  color:var(--text-2);cursor:pointer;transition:all var(--transition);position:relative;
+}
+.icon-btn:hover{background:var(--border);color:var(--text-1)}
+.icon-btn svg{width:17px;height:17px}
+.notif-dot{position:absolute;top:7px;right:7px;width:7px;height:7px;background:var(--red);border-radius:50%;border:2px solid var(--surface)}
+
+.theme-btn{
+  width:38px;height:38px;border-radius:10px;background:var(--bg3);
+  display:grid;place-items:center;border:1px solid var(--border);
+  color:var(--text-2);cursor:pointer;transition:all var(--transition);font-size:1rem;
+}
+.theme-btn:hover{background:var(--blue-600);color:white;border-color:var(--blue-600)}
+
+/* ── MAIN CONTENT ────────────────────────────────────── */
+.main{
+  margin-left:var(--sidebar-w);margin-top:var(--topbar-h);
+  flex:1;padding:28px 28px;min-height:calc(100vh - var(--topbar-h));
+  transition:margin var(--transition);
+}
+.page{display:none;animation:fadeUp .35s ease both}
+.page.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── CARDS ───────────────────────────────────────────── */
+.card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:20px;transition:all var(--transition);
+}
+.card:hover{box-shadow:var(--shadow-md)}
+.card-elevated{box-shadow:var(--shadow-sm)}
+
+/* ── GRID ────────────────────────────────────────────── */
+.grid{display:grid;gap:16px}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+.grid-auto{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+
+/* ── STAT CARDS ──────────────────────────────────────── */
+.stat-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:20px;display:flex;flex-direction:column;gap:10px;
+  transition:all var(--transition);position:relative;overflow:hidden;
+}
+.stat-card::before{
+  content:'';position:absolute;top:0;right:0;width:80px;height:80px;
+  border-radius:0 0 0 80px;opacity:.06;
+}
+.stat-card:nth-child(1)::before{background:var(--blue-600)}
+.stat-card:nth-child(2)::before{background:var(--accent)}
+.stat-card:nth-child(3)::before{background:var(--green)}
+.stat-card:nth-child(4)::before{background:var(--accent2)}
+.stat-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.stat-icon{
+  width:42px;height:42px;border-radius:10px;display:grid;place-items:center;font-size:1.2rem;
+}
+.stat-icon.blue{background:rgba(37,99,235,.12);color:var(--blue-600)}
+.stat-icon.cyan{background:rgba(6,182,212,.12);color:var(--accent)}
+.stat-icon.green{background:rgba(16,185,129,.12);color:var(--green)}
+.stat-icon.purple{background:rgba(139,92,246,.12);color:var(--accent2)}
+.stat-value{font-family:'Syne',sans-serif;font-size:1.65rem;font-weight:800;color:var(--text-1)}
+.stat-label{font-size:.8rem;color:var(--text-3);font-weight:500}
+.stat-change{font-size:.75rem;font-weight:600;color:var(--green);display:flex;align-items:center;gap:3px}
+.stat-change.down{color:var(--red)}
+
+/* ── BUTTONS ─────────────────────────────────────────── */
+.btn{
+  display:inline-flex;align-items:center;gap:7px;padding:9px 18px;
+  border-radius:9px;font-weight:600;font-size:.875rem;transition:all var(--transition);
+  cursor:pointer;border:none;font-family:inherit;white-space:nowrap;
+}
+.btn-primary{background:linear-gradient(135deg,var(--blue-600),var(--blue-700));color:white;box-shadow:0 2px 8px rgba(37,99,235,.35)}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(37,99,235,.45)}
+.btn-secondary{background:var(--bg3);color:var(--text-2);border:1px solid var(--border)}
+.btn-secondary:hover{background:var(--border);color:var(--text-1)}
+.btn-outline{background:transparent;color:var(--blue-600);border:1.5px solid var(--blue-500)}
+.btn-outline:hover{background:var(--blue-50)}
+[data-theme="dark"] .btn-outline:hover{background:rgba(59,130,246,.1)}
+.btn-danger{background:linear-gradient(135deg,#ef4444,#dc2626);color:white}
+.btn-success{background:linear-gradient(135deg,var(--green),#059669);color:white}
+.btn-sm{padding:6px 13px;font-size:.8rem;border-radius:7px}
+.btn-lg{padding:12px 24px;font-size:1rem;border-radius:11px}
+.btn-icon{width:34px;height:34px;padding:0;justify-content:center}
+
+/* ── BADGES / CHIPS ──────────────────────────────────── */
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;font-size:.72rem;font-weight:600;white-space:nowrap}
+.badge-blue{background:rgba(59,130,246,.12);color:var(--blue-600)}
+.badge-cyan{background:rgba(6,182,212,.12);color:var(--accent)}
+.badge-green{background:rgba(16,185,129,.12);color:var(--green)}
+.badge-orange{background:rgba(245,158,11,.12);color:var(--orange)}
+.badge-red{background:rgba(239,68,68,.12);color:var(--red)}
+.badge-purple{background:rgba(139,92,246,.12);color:var(--accent2)}
+.badge-gray{background:var(--bg3);color:var(--text-3)}
+
+/* ── SECTION HEADER ──────────────────────────────────── */
+.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;gap:12px;flex-wrap:wrap}
+.section-title{font-family:'Syne',sans-serif;font-size:1.15rem;font-weight:700;color:var(--text-1)}
+.section-sub{font-size:.82rem;color:var(--text-3);margin-top:3px}
+
+/* ── HERO ─────────────────────────────────────────────── */
+.hero{
+  background:linear-gradient(135deg,var(--blue-900) 0%,var(--blue-800) 50%,#1e3a5f 100%);
+  border-radius:var(--radius-xl);padding:40px 44px;position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+  margin-bottom:28px;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 70% 50%, rgba(6,182,212,.15) 0%, transparent 60%),
+             radial-gradient(circle at 20% 80%, rgba(139,92,246,.1) 0%, transparent 50%);
+}
+.hero-content{position:relative;z-index:1}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(255,255,255,.1);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.15);
+  color:var(--blue-300);font-size:.78rem;font-weight:600;letter-spacing:.04em;
+  padding:4px 12px;border-radius:20px;margin-bottom:16px;
+}
+.hero h1{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:white;line-height:1.15;margin-bottom:10px}
+.hero h1 span{
+  background:linear-gradient(135deg,var(--blue-300),var(--accent));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero-desc{color:rgba(255,255,255,.7);font-size:.9rem;max-width:480px;margin-bottom:22px}
+.hero-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.btn-hero{
+  background:white;color:var(--blue-800);font-weight:700;
+  padding:10px 22px;border-radius:10px;display:inline-flex;align-items:center;gap:7px;
+  font-family:inherit;font-size:.9rem;transition:all var(--transition);cursor:pointer;border:none;
+}
+.btn-hero:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.btn-hero-outline{
+  background:rgba(255,255,255,.1);color:white;border:1.5px solid rgba(255,255,255,.25);
+  backdrop-filter:blur(8px);
+  padding:10px 22px;border-radius:10px;display:inline-flex;align-items:center;gap:7px;
+  font-family:inherit;font-size:.9rem;font-weight:600;transition:all var(--transition);cursor:pointer;
+}
+.btn-hero-outline:hover{background:rgba(255,255,255,.18)}
+.hero-stats{display:flex;gap:28px;margin-top:24px;flex-wrap:wrap}
+.hero-stat-item{color:white}
+.hero-stat-num{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;color:white}
+.hero-stat-label{font-size:.72rem;color:rgba(255,255,255,.6);font-weight:500}
+.hero-visual{position:relative;z-index:1;flex-shrink:0}
+.hero-cards-stack{display:flex;flex-direction:column;gap:10px;width:240px}
+.hero-mini-card{
+  background:rgba(255,255,255,.08);backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,.15);border-radius:12px;
+  padding:12px 14px;display:flex;align-items:center;gap:10px;
+  transition:transform .3s;
+}
+.hero-mini-card:nth-child(2){transform:translateX(16px)}
+.hero-mini-card:nth-child(3){transform:translateX(8px)}
+.hmc-icon{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;font-size:.95rem;flex-shrink:0}
+.hmc-text{color:white}
+.hmc-title{font-size:.78rem;font-weight:600;white-space:nowrap}
+.hmc-sub{font-size:.68rem;opacity:.6}
+
+/* ── QUICK ACTIONS ────────────────────────────────────── */
+.quick-actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.qa-btn{
+  display:flex;align-items:center;gap:8px;padding:10px 16px;
+  background:var(--surface);border:1px solid var(--border);border-radius:10px;
+  color:var(--text-2);font-size:.85rem;font-weight:500;cursor:pointer;
+  transition:all var(--transition);
+}
+.qa-btn:hover{border-color:var(--blue-500);color:var(--blue-600);background:var(--blue-50)}
+[data-theme="dark"] .qa-btn:hover{background:rgba(59,130,246,.08)}
+.qa-btn svg{width:16px;height:16px;color:var(--blue-500)}
+
+/* ── ASSIGNMENT CARDS ─────────────────────────────────── */
+.assignment-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:18px;transition:all var(--transition);
+}
+.assignment-card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.ac-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
+.ac-subject{font-size:.75rem;font-weight:600;color:var(--blue-600);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.ac-title{font-family:'Syne',sans-serif;font-size:.95rem;font-weight:700;color:var(--text-1);line-height:1.3}
+.ac-reward{
+  font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:800;
+  color:var(--green);white-space:nowrap;flex-shrink:0;
+}
+.ac-desc{font-size:.82rem;color:var(--text-3);margin-bottom:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ac-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ac-meta{display:flex;align-items:center;gap:12px}
+.ac-meta-item{display:flex;align-items:center;gap:4px;font-size:.75rem;color:var(--text-3)}
+.ac-meta-item svg{width:13px;height:13px;opacity:.7}
+
+/* ── MARKETPLACE ITEM ─────────────────────────────────── */
+.market-item{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  overflow:hidden;transition:all var(--transition);
+}
+.market-item:hover{box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.market-img{height:160px;background:var(--bg3);position:relative;overflow:hidden;display:grid;place-items:center}
+.market-img-placeholder{font-size:3rem;opacity:.3}
+.market-img-badge{position:absolute;top:10px;left:10px}
+.market-fav{
+  position:absolute;top:10px;right:10px;width:30px;height:30px;
+  background:white;border-radius:50%;display:grid;place-items:center;
+  cursor:pointer;box-shadow:var(--shadow-sm);font-size:.85rem;transition:all var(--transition);
+}
+.market-fav:hover{transform:scale(1.15)}
+.market-body{padding:14px}
+.market-title{font-weight:600;font-size:.9rem;color:var(--text-1);margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.market-price{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:800;color:var(--blue-600)}
+.market-footer{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+.market-location{font-size:.75rem;color:var(--text-3);display:flex;align-items:center;gap:3px}
+.market-location svg{width:12px;height:12px}
+
+/* ── STUDY MATERIAL CARD ──────────────────────────────── */
+.study-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:16px;display:flex;gap:14px;align-items:flex-start;transition:all var(--transition);
+}
+.study-card:hover{box-shadow:var(--shadow-md);transform:translateY(-1px)}
+.study-icon{
+  width:44px;height:44px;border-radius:10px;display:grid;place-items:center;
+  font-size:1.3rem;flex-shrink:0;
+}
+.study-icon.pdf{background:rgba(239,68,68,.1)}
+.study-icon.doc{background:rgba(59,130,246,.1)}
+.study-icon.ppt{background:rgba(245,158,11,.1)}
+.study-body{flex:1;min-width:0}
+.study-title{font-weight:600;font-size:.9rem;color:var(--text-1);margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.study-course{font-size:.75rem;color:var(--blue-600);font-weight:600;margin-bottom:6px}
+.study-meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.study-meta-item{font-size:.73rem;color:var(--text-3);display:flex;align-items:center;gap:3px}
+
+/* ── GIG CARD ─────────────────────────────────────────── */
+.gig-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  overflow:hidden;transition:all var(--transition);
+}
+.gig-card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.gig-banner{
+  height:110px;display:flex;align-items:center;justify-content:center;font-size:3rem;
+  position:relative;
+}
+.gig-banner-1{background:linear-gradient(135deg,rgba(37,99,235,.15),rgba(6,182,212,.15))}
+.gig-banner-2{background:linear-gradient(135deg,rgba(139,92,246,.15),rgba(236,72,153,.15))}
+.gig-banner-3{background:linear-gradient(135deg,rgba(16,185,129,.15),rgba(6,182,212,.15))}
+.gig-banner-4{background:linear-gradient(135deg,rgba(245,158,11,.15),rgba(239,68,68,.15))}
+.gig-body{padding:14px}
+.gig-provider{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.gig-provider-name{font-size:.8rem;font-weight:600;color:var(--text-2)}
+.gig-title{font-weight:700;font-size:.9rem;color:var(--text-1);margin-bottom:8px;line-height:1.3}
+.gig-footer{display:flex;align-items:center;justify-content:space-between}
+.gig-price{font-family:'Syne',sans-serif;font-size:1rem;font-weight:800;color:var(--text-1)}
+.gig-price span{font-size:.7rem;font-weight:400;color:var(--text-3)}
+.stars{display:flex;align-items:center;gap:3px;font-size:.75rem;color:var(--orange);font-weight:600}
+
+/* ── LOST & FOUND CARD ───────────────────────────────── */
+.lf-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:16px;display:flex;gap:14px;transition:all var(--transition);
+}
+.lf-card:hover{box-shadow:var(--shadow-md)}
+.lf-icon{
+  width:50px;height:50px;border-radius:12px;background:var(--bg3);
+  display:grid;place-items:center;font-size:1.5rem;flex-shrink:0;
+}
+.lf-type{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px}
+.lf-type.lost{color:var(--red)}
+.lf-type.found{color:var(--green)}
+.lf-title{font-weight:600;font-size:.9rem;color:var(--text-1);margin-bottom:4px}
+.lf-meta{font-size:.75rem;color:var(--text-3);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+
+/* ── WALLET ───────────────────────────────────────────── */
+.wallet-hero{
+  background:linear-gradient(135deg,var(--blue-700),var(--blue-900));
+  border-radius:var(--radius-lg);padding:28px 28px;color:white;position:relative;overflow:hidden;
+  margin-bottom:20px;
+}
+.wallet-hero::after{
+  content:'';position:absolute;top:-40px;right:-40px;width:180px;height:180px;
+  border-radius:50%;background:rgba(255,255,255,.05);
+}
+.wallet-label{font-size:.8rem;opacity:.7;margin-bottom:6px}
+.wallet-amount{font-family:'Syne',sans-serif;font-size:2.4rem;font-weight:800}
+.wallet-actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.wallet-action-btn{
+  background:rgba(255,255,255,.15);color:white;border:1px solid rgba(255,255,255,.2);
+  padding:8px 16px;border-radius:8px;font-family:inherit;font-size:.85rem;font-weight:600;
+  display:flex;align-items:center;gap:6px;cursor:pointer;transition:all var(--transition);
+  backdrop-filter:blur(8px);
+}
+.wallet-action-btn:hover{background:rgba(255,255,255,.25)}
+
+.tx-list{display:flex;flex-direction:column;gap:8px}
+.tx-item{
+  display:flex;align-items:center;gap:12px;padding:12px 14px;
+  background:var(--bg3);border-radius:10px;transition:all var(--transition);
+}
+.tx-item:hover{background:var(--border)}
+.tx-icon{width:36px;height:36px;border-radius:9px;display:grid;place-items:center;font-size:1rem;flex-shrink:0}
+.tx-info{flex:1;min-width:0}
+.tx-title{font-size:.85rem;font-weight:500;color:var(--text-1)}
+.tx-date{font-size:.73rem;color:var(--text-4)}
+.tx-amount{font-family:'Syne',sans-serif;font-weight:700;font-size:.9rem;white-space:nowrap}
+.tx-amount.cr{color:var(--green)}
+.tx-amount.dr{color:var(--red)}
+
+/* ── CHAT ─────────────────────────────────────────────── */
+.chat-layout{display:flex;height:calc(100vh - var(--topbar-h) - 56px);min-height:500px;border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;background:var(--surface)}
+.chat-list{width:280px;border-right:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0}
+.chat-list-header{padding:16px;border-bottom:1px solid var(--border);font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem}
+.chat-item{
+  display:flex;align-items:center;gap:10px;padding:12px 16px;cursor:pointer;
+  transition:background var(--transition);border-bottom:1px solid var(--border);
+}
+.chat-item:hover{background:var(--bg3)}
+.chat-item.active-chat{background:var(--blue-50);border-left:3px solid var(--blue-600)}
+[data-theme="dark"] .chat-item.active-chat{background:rgba(37,99,235,.1)}
+.chat-item-info{flex:1;min-width:0}
+.chat-item-name{font-size:.85rem;font-weight:600;color:var(--text-1)}
+.chat-item-preview{font-size:.75rem;color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-item-meta{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0}
+.chat-time{font-size:.68rem;color:var(--text-4)}
+.chat-area{flex:1;display:flex;flex-direction:column}
+.chat-header{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.chat-messages{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px}
+.msg{display:flex;gap:8px;max-width:68%}
+.msg.sent{margin-left:auto;flex-direction:row-reverse}
+.msg-bubble{
+  padding:10px 14px;border-radius:16px;font-size:.85rem;line-height:1.5;
+  background:var(--bg3);color:var(--text-1);border-bottom-left-radius:4px;
+}
+.msg.sent .msg-bubble{
+  background:linear-gradient(135deg,var(--blue-600),var(--blue-700));
+  color:white;border-bottom-left-radius:16px;border-bottom-right-radius:4px;
+}
+.msg-time{font-size:.65rem;color:var(--text-4);align-self:flex-end;margin-bottom:4px;flex-shrink:0}
+.chat-input-area{padding:14px 18px;border-top:1px solid var(--border);display:flex;gap:8px}
+.chat-input{
+  flex:1;background:var(--bg3);border:1px solid var(--border);border-radius:10px;
+  padding:10px 14px;font-family:inherit;font-size:.875rem;color:var(--text-1);
+  outline:none;resize:none;transition:border-color var(--transition);
+}
+.chat-input:focus{border-color:var(--blue-500)}
+
+/* ── AI ASSISTANT ────────────────────────────────────── */
+.ai-box{
+  background:linear-gradient(135deg,rgba(139,92,246,.08),rgba(6,182,212,.06));
+  border:1px solid rgba(139,92,246,.2);border-radius:var(--radius-lg);padding:22px;
+  margin-bottom:20px;
+}
+.ai-header{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.ai-icon{
+  width:38px;height:38px;border-radius:10px;
+  background:linear-gradient(135deg,var(--accent2),var(--accent));
+  display:grid;place-items:center;font-size:1.1rem;
+}
+.ai-title{font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;color:var(--text-1)}
+.ai-subtitle{font-size:.78rem;color:var(--text-3)}
+.ai-input-row{display:flex;gap:8px}
+.ai-input{
+  flex:1;background:var(--surface);border:1px solid var(--border);border-radius:10px;
+  padding:11px 16px;font-family:inherit;font-size:.875rem;color:var(--text-1);
+  outline:none;transition:border-color var(--transition);
+}
+.ai-input:focus{border-color:var(--accent2)}
+.ai-response{
+  margin-top:14px;background:var(--surface);border-radius:10px;
+  padding:14px;font-size:.875rem;color:var(--text-2);line-height:1.7;
+  border:1px solid var(--border);display:none;
+}
+.ai-response.show{display:block;animation:fadeUp .3s ease}
+.ai-chips{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.ai-chip{
+  background:var(--surface);border:1px solid var(--border);color:var(--text-2);
+  padding:5px 12px;border-radius:20px;font-size:.77rem;cursor:pointer;
+  transition:all var(--transition);
+}
+.ai-chip:hover{border-color:var(--accent2);color:var(--accent2)}
+
+/* ── PROFILE ──────────────────────────────────────────── */
+.profile-banner{
+  background:linear-gradient(135deg,var(--blue-800),var(--blue-600));
+  height:140px;border-radius:var(--radius-lg) var(--radius-lg) 0 0;position:relative;
+}
+.profile-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;margin-bottom:20px}
+.profile-info{padding:0 24px 24px;position:relative}
+.profile-avatar{
+  width:72px;height:72px;border-radius:50%;
+  background:linear-gradient(135deg,var(--blue-500),var(--accent2));
+  border:4px solid var(--surface);position:absolute;top:-36px;
+  display:grid;place-items:center;font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;color:white;
+}
+.profile-name{font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:800;padding-top:44px;color:var(--text-1)}
+.profile-handle{font-size:.82rem;color:var(--text-3);margin-bottom:10px}
+.profile-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.rep-bar{background:var(--bg3);border-radius:20px;height:6px;overflow:hidden;margin:6px 0}
+.rep-fill{height:100%;background:linear-gradient(90deg,var(--blue-600),var(--accent));border-radius:20px;transition:width 1s ease}
+.profile-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border-radius:10px;overflow:hidden;margin-top:16px}
+.profile-stat{background:var(--surface);padding:12px;text-align:center}
+.profile-stat-val{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:800;color:var(--text-1)}
+.profile-stat-lbl{font-size:.7rem;color:var(--text-3)}
+
+/* ── TABS ─────────────────────────────────────────────── */
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--border);margin-bottom:20px}
+.tab{
+  padding:10px 18px;font-size:.875rem;font-weight:500;color:var(--text-3);
+  cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;
+  transition:all var(--transition);
+}
+.tab:hover{color:var(--text-1)}
+.tab.active{color:var(--blue-600);border-bottom-color:var(--blue-600);font-weight:600}
+
+/* ── NOTIFICATIONS ────────────────────────────────────── */
+.notif-list{display:flex;flex-direction:column;gap:0}
+.notif-item{
+  display:flex;align-items:flex-start;gap:12px;padding:14px 16px;
+  border-bottom:1px solid var(--border);cursor:pointer;transition:background var(--transition);
+}
+.notif-item:hover{background:var(--bg3)}
+.notif-item.unread{background:rgba(59,130,246,.04)}
+.notif-dot2{width:8px;height:8px;border-radius:50%;background:var(--blue-500);flex-shrink:0;margin-top:5px}
+.notif-text{font-size:.85rem;color:var(--text-2);line-height:1.5}
+.notif-text strong{color:var(--text-1)}
+.notif-time{font-size:.72rem;color:var(--text-4);margin-top:3px}
+
+/* ── FORM ELEMENTS ───────────────────────────────────── */
+.form-group{margin-bottom:16px}
+.form-label{display:block;font-size:.8rem;font-weight:600;color:var(--text-2);margin-bottom:6px}
+.form-input,.form-select,.form-textarea{
+  width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:9px;
+  padding:10px 14px;font-family:inherit;font-size:.875rem;color:var(--text-1);
+  outline:none;transition:all var(--transition);
+}
+.form-input:focus,.form-select:focus,.form-textarea:focus{
+  border-color:var(--blue-500);background:var(--surface);
+  box-shadow:0 0 0 3px rgba(59,130,246,.1);
+}
+.form-textarea{resize:vertical;min-height:90px}
+.form-select option{background:var(--surface)}
+
+/* ── ACTIVITY FEED ───────────────────────────────────── */
+.feed-item{
+  display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);
+}
+.feed-avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--blue-500),var(--accent2));display:grid;place-items:center;font-size:.8rem;font-weight:700;color:white;flex-shrink:0}
+.feed-content{font-size:.82rem;color:var(--text-2);line-height:1.5}
+.feed-content strong{color:var(--text-1)}
+.feed-time{font-size:.72rem;color:var(--text-4);margin-top:2px}
+
+/* ── MODAL ────────────────────────────────────────────── */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.45);backdrop-filter:blur(4px);
+  z-index:500;display:none;place-items:center;padding:20px;
+}
+.modal-overlay.open{display:grid;animation:fadeIn .2s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal{
+  background:var(--surface);border-radius:var(--radius-xl);padding:28px;
+  max-width:500px;width:100%;box-shadow:var(--shadow-xl);
+  animation:slideUp .3s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes slideUp{from{transform:translateY(30px);opacity:0}to{transform:translateY(0);opacity:1}}
+.modal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.modal-title{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700}
+.modal-close{width:30px;height:30px;border-radius:8px;background:var(--bg3);display:grid;place-items:center;cursor:pointer;border:none;font-size:1rem;color:var(--text-3);transition:all var(--transition)}
+.modal-close:hover{background:var(--red);color:white}
+
+/* ── MOBILE BOTTOM NAV ────────────────────────────────── */
+.mobile-bottom-nav{display:none}
+
+/* ── EMPTY STATE ──────────────────────────────────────── */
+.empty-state{text-align:center;padding:40px 20px;color:var(--text-3)}
+.empty-icon{font-size:3rem;margin-bottom:12px;opacity:.4}
+.empty-title{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;color:var(--text-2);margin-bottom:6px}
+
+/* ── PROGRESS ─────────────────────────────────────────── */
+.progress{height:6px;background:var(--bg3);border-radius:10px;overflow:hidden}
+.progress-fill{height:100%;border-radius:10px;background:linear-gradient(90deg,var(--blue-600),var(--accent))}
+
+/* ── TRENDING SECTION ─────────────────────────────────── */
+.trending-tag{
+  display:inline-flex;align-items:center;gap:5px;padding:5px 12px;
+  background:var(--bg3);border:1px solid var(--border);border-radius:20px;
+  font-size:.78rem;color:var(--text-2);cursor:pointer;transition:all var(--transition);
+}
+.trending-tag:hover{border-color:var(--blue-500);color:var(--blue-600)}
+.trending-rank{
+  background:var(--blue-600);color:white;width:16px;height:16px;border-radius:50%;
+  display:inline-grid;place-items:center;font-size:.6rem;font-weight:700;
+}
+
+/* ── MOBILE HAMBURGER ─────────────────────────────────── */
+.hamburger{
+  display:none;width:38px;height:38px;border-radius:10px;background:var(--bg3);
+  border:1px solid var(--border);place-items:center;cursor:pointer;flex-shrink:0;
+}
+.hamburger svg{width:18px;height:18px;color:var(--text-1)}
+
+/* ── RESPONSIVE ───────────────────────────────────────── */
+@media(max-width:1100px){
+  .grid-4{grid-template-columns:repeat(2,1fr)}
+  .hero h1{font-size:1.6rem}
+  .hero-visual{display:none}
+}
+@media(max-width:900px){
+  .sidebar{transform:translateX(-100%)}
+  .sidebar.open{transform:translateX(0)}
+  .topbar{left:0}
+  .main{margin-left:0;padding:20px 16px}
+  .hamburger{display:grid}
+  .search-bar{min-width:160px}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .chat-list{display:none}
+  .profile-stats{grid-template-columns:repeat(2,1fr)}
+  .mobile-bottom-nav{
+    display:flex;position:fixed;bottom:0;left:0;right:0;
+    background:var(--surface);border-top:1px solid var(--border);
+    padding:8px 0 14px;z-index:200;
+  }
+  .mobile-bottom-nav a{
+    flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;
+    color:var(--text-4);font-size:.6rem;font-weight:600;cursor:pointer;transition:color var(--transition);
+  }
+  .mobile-bottom-nav a.active,.mobile-bottom-nav a:hover{color:var(--blue-600)}
+  .mobile-bottom-nav svg{width:20px;height:20px}
+  .main{padding-bottom:80px}
+}
+@media(max-width:600px){
+  .grid-2,.grid-3,.grid-4{grid-template-columns:1fr}
+  .hero{padding:24px 20px}
+  .hero h1{font-size:1.4rem}
+  .hero-stats{gap:16px}
+  .topbar-title{font-size:.95rem}
+  .search-bar{display:none}
+  .wallet-amount{font-size:1.8rem}
+}
+
+/* ── SIDEBAR OVERLAY ─────────────────────────────────── */
+.sidebar-overlay{
+  display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:190;
+}
+.sidebar-overlay.open{display:block}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR OVERLAY (mobile) -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+<!-- ─── SIDEBAR ─────────────────────────────────────── -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+    </div>
+    <div>
+      <div class="logo-text">Campus<span>Connect</span></div>
+      <div style="font-size:.65rem;color:var(--text-4);font-weight:500">Student Super-Platform</div>
+    </div>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-section-label">Main</div>
+    <div class="nav-item active" onclick="showPage('home',this)">
+      <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      Home
+    </div>
+    <div class="nav-item" onclick="showPage('dashboard',this)">
+      <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      Dashboard
+    </div>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-section-label">Marketplace</div>
+    <div class="nav-item" onclick="showPage('assignments',this)">
+      <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+      Assignment Help
+      <span class="nav-badge">12</span>
+    </div>
+    <div class="nav-item" onclick="showPage('market',this)">
+      <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      Marketplace
+    </div>
+    <div class="nav-item" onclick="showPage('services',this)">
+      <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/></svg>
+      Student Services
+    </div>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-section-label">Learning</div>
+    <div class="nav-item" onclick="showPage('study',this)">
+      <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+      Study Materials
+    </div>
+    <div class="nav-item" onclick="showPage('ai',this)">
+      <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
+      AI Assistant
+      <span class="nav-badge" style="background:var(--accent2)">AI</span>
+    </div>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-section-label">Community</div>
+    <div class="nav-item" onclick="showPage('lostfound',this)">
+      <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      Lost & Found
+    </div>
+    <div class="nav-item" onclick="showPage('messages',this)">
+      <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+      Messages
+      <span class="nav-badge">3</span>
+    </div>
+    <div class="nav-item" onclick="showPage('notifications',this)">
+      <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg>
+      Notifications
+      <span class="nav-badge">5</span>
+    </div>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-section-label">Account</div>
+    <div class="nav-item" onclick="showPage('wallet',this)">
+      <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+      Wallet
+      <span class="nav-badge green">₦4,200</span>
+    </div>
+    <div class="nav-item" onclick="showPage('profile',this)">
+      <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      My Profile
+    </div>
+  </div>
+
+  <div class="sidebar-footer">
+    <div class="user-card">
+      <div class="avatar avatar-online">AO</div>
+      <div class="user-info">
+        <div class="user-name">Adebayo Okafor</div>
+        <div class="user-role">CSC 300 · UNILAG</div>
+      </div>
+      <div class="wallet-chip">₦4.2k</div>
+    </div>
+  </div>
+</aside>
+
+<!-- ─── TOP BAR ──────────────────────────────────────── -->
+<header class="topbar" id="topbar">
+  <button class="hamburger" onclick="toggleSidebar()">
+    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+  <div class="topbar-title" id="topbarTitle">Home <span>↗</span></div>
+  <div class="search-bar">
+    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input type="text" placeholder="Search assignments, items, notes…">
+  </div>
+  <div class="topbar-actions">
+    <button class="icon-btn" onclick="showPage('notifications',document.querySelector('.nav-item:nth-child(3)'))">
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg>
+      <span class="notif-dot"></span>
+    </button>
+    <button class="icon-btn" onclick="showPage('messages',null)">
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+    </button>
+    <button class="theme-btn" onclick="toggleTheme()" title="Toggle theme" id="themeBtn">🌙</button>
+    <div class="avatar" style="cursor:pointer;width:34px;height:34px;font-size:.8rem" onclick="showPage('profile',null)">AO</div>
+  </div>
+</header>
+
+<!-- ─── MAIN CONTENT ─────────────────────────────────── -->
+<main class="main" id="main">
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- HOME PAGE -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <span>🎓</span> Welcome back, Adebayo!
+      </div>
+      <h1>Your Campus,<br><span>Supercharged.</span></h1>
+      <p class="hero-desc">Find assignment help, buy & sell items, access study materials, offer services — all in one place built for students.</p>
+      <div class="hero-actions">
+        <button class="btn-hero" onclick="showPage('assignments',null)">📚 Get Assignment Help</button>
+        <button class="btn-hero-outline" onclick="showPage('market',null)">🛍️ Browse Marketplace</button>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat-item">
+          <div class="hero-stat-num">2,840</div>
+          <div class="hero-stat-label">Active Students</div>
+        </div>
+        <div class="hero-stat-item">
+          <div class="hero-stat-num">486</div>
+          <div class="hero-stat-label">Open Assignments</div>
+        </div>
+        <div class="hero-stat-item">
+          <div class="hero-stat-num">1,200+</div>
+          <div class="hero-stat-label">Study Materials</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-cards-stack">
+        <div class="hero-mini-card">
+          <div class="hmc-icon" style="background:rgba(16,185,129,.2)">💰</div>
+          <div class="hmc-text">
+            <div class="hmc-title">New request: Calculus II</div>
+            <div class="hmc-sub">Reward: ₦3,500 · 2h ago</div>
+          </div>
+        </div>
+        <div class="hero-mini-card">
+          <div class="hmc-icon" style="background:rgba(245,158,11,.2)">📦</div>
+          <div class="hmc-text">
+            <div class="hmc-title">MacBook Air M1 for sale</div>
+            <div class="hmc-sub">₦480,000 · Hall 5</div>
+          </div>
+        </div>
+        <div class="hero-mini-card">
+          <div class="hmc-icon" style="background:rgba(59,130,246,.2)">📄</div>
+          <div class="hmc-text">
+            <div class="hmc-title">EEE 305 Past Questions</div>
+            <div class="hmc-sub">847 downloads · Free</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Actions -->
+  <div class="quick-actions">
+    <div class="qa-btn" onclick="openModal('postAssignment')">
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;color:var(--blue-500)"><path d="M12 5v14M5 12h14"/></svg>
+      Post Assignment
+    </div>
+    <div class="qa-btn" onclick="openModal('sellItem')">
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;color:var(--blue-500)"><path d="M12 5v14M5 12h14"/></svg>
+      Sell Item
+    </div>
+    <div class="qa-btn" onclick="openModal('uploadMaterial')">
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;color:var(--blue-500)"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+      Upload Notes
+    </div>
+    <div class="qa-btn" onclick="openModal('offerService')">
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;color:var(--blue-500)"><path d="M12 5v14M5 12h14"/></svg>
+      Offer Service
+    </div>
+    <div class="qa-btn" onclick="showPage('lostfound',null)">
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;color:var(--blue-500)"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      Report Lost Item
+    </div>
+  </div>
+
+  <!-- Stats row -->
+  <div class="grid grid-4" style="margin-bottom:28px">
+    <div class="stat-card">
+      <div class="stat-icon blue">📚</div>
+      <div><div class="stat-value">24</div><div class="stat-label">Assignments Posted Today</div></div>
+      <div class="stat-change">▲ 18% from yesterday</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon cyan">🛍️</div>
+      <div><div class="stat-value">156</div><div class="stat-label">Active Marketplace Listings</div></div>
+      <div class="stat-change">▲ 7% this week</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon green">📄</div>
+      <div><div class="stat-value">1,248</div><div class="stat-label">Study Materials Uploaded</div></div>
+      <div class="stat-change">▲ 42 new this week</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon purple">⚡</div>
+      <div><div class="stat-value">89</div><div class="stat-label">Active Service Providers</div></div>
+      <div class="stat-change down">▼ 2 less than last week</div>
+    </div>
+  </div>
+
+  <!-- Two column section -->
+  <div class="grid grid-2" style="margin-bottom:28px;grid-template-columns:1fr 1.4fr">
+
+    <!-- Featured Assignments -->
+    <div>
+      <div class="section-header">
+        <div><div class="section-title">🔥 Hot Assignments</div><div class="section-sub">Open — needs urgent help</div></div>
+        <button class="btn btn-secondary btn-sm" onclick="showPage('assignments',null)">View All</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div class="assignment-card">
+          <div class="ac-header">
+            <div><div class="ac-subject">Mathematics</div><div class="ac-title">Differential Equations Homework Set 4</div></div>
+            <div class="ac-reward">₦4,500</div>
+          </div>
+          <div class="ac-desc">Need complete solutions with step-by-step workings for 10 ODE problems. Must submit by tomorrow 10 AM.</div>
+          <div class="ac-footer">
+            <div class="ac-meta">
+              <span class="ac-meta-item"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 8h left</span>
+              <span class="badge badge-orange">Urgent</span>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="showToast('🎉 Assignment accepted! Chat with the poster.')">Accept</button>
+          </div>
+        </div>
+        <div class="assignment-card">
+          <div class="ac-header">
+            <div><div class="ac-subject">Computer Science</div><div class="ac-title">Python Flask REST API Project</div></div>
+            <div class="ac-reward">₦7,000</div>
+          </div>
+          <div class="ac-desc">Build a complete CRUD API with auth. PostgreSQL backend. Deadline next Friday.</div>
+          <div class="ac-footer">
+            <div class="ac-meta">
+              <span class="ac-meta-item"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 5d left</span>
+              <span class="badge badge-blue">In Progress</span>
+            </div>
+            <button class="btn btn-secondary btn-sm">View</button>
+          </div>
+        </div>
+        <div class="assignment-card">
+          <div class="ac-header">
+            <div><div class="ac-subject">Economics</div><div class="ac-title">Macroeconomic Policy Analysis Essay</div></div>
+            <div class="ac-reward">₦2,800</div>
+          </div>
+          <div class="ac-desc">2000-word essay on Nigerian monetary policy 2015–2024. APA format required.</div>
+          <div class="ac-footer">
+            <div class="ac-meta">
+              <span class="ac-meta-item"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 2d left</span>
+              <span class="badge badge-green">Open</span>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="showToast('🎉 Assignment accepted!')">Accept</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trending + Recent Activity -->
+    <div>
+      <div class="section-header">
+        <div><div class="section-title">📈 Trending Now</div></div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px">
+        <div class="trending-tag"><span class="trending-rank">1</span> Calculus Notes</div>
+        <div class="trending-tag"><span class="trending-rank" style="background:var(--accent)">2</span> Python Help</div>
+        <div class="trending-tag"><span class="trending-rank" style="background:var(--green)">3</span> Laptop Sale</div>
+        <div class="trending-tag">EEE Past Q</div>
+        <div class="trending-tag">Graphic Design</div>
+        <div class="trending-tag">Law Textbooks</div>
+        <div class="trending-tag">Essay Writing</div>
+        <div class="trending-tag">MTH 201</div>
+      </div>
+
+      <div class="section-header">
+        <div><div class="section-title">🌊 Activity Feed</div></div>
+      </div>
+      <div class="card">
+        <div class="feed-item">
+          <div class="feed-avatar" style="background:linear-gradient(135deg,#3b82f6,#06b6d4)">TK</div>
+          <div>
+            <div class="feed-content"><strong>Tunde Kolade</strong> posted a new assignment: <strong>Physics Lab Report</strong> — ₦2,000</div>
+            <div class="feed-time">3 minutes ago</div>
+          </div>
+        </div>
+        <div class="feed-item">
+          <div class="feed-avatar" style="background:linear-gradient(135deg,#8b5cf6,#ec4899)">FA</div>
+          <div>
+            <div class="feed-content"><strong>Fatima Aliyu</strong> uploaded <strong>BIO 201 Full Notes</strong> to Study Materials</div>
+            <div class="feed-time">12 minutes ago</div>
+          </div>
+        </div>
+        <div class="feed-item">
+          <div class="feed-avatar" style="background:linear-gradient(135deg,#10b981,#06b6d4)">CB</div>
+          <div>
+            <div class="feed-content"><strong>Chidi Bosah</strong> listed <strong>Samsung Galaxy S23</strong> for ₦180,000 on Marketplace</div>
+            <div class="feed-time">28 minutes ago</div>
+          </div>
+        </div>
+        <div class="feed-item">
+          <div class="feed-avatar" style="background:linear-gradient(135deg,#f59e0b,#ef4444)">AM</div>
+          <div>
+            <div class="feed-content"><strong>Amaka Madu</strong> completed assignment for <strong>Oluwaseun Bello</strong> ⭐⭐⭐⭐⭐</div>
+            <div class="feed-time">45 minutes ago</div>
+          </div>
+        </div>
+        <div class="feed-item" style="border:none">
+          <div class="feed-avatar" style="background:linear-gradient(135deg,#6366f1,#8b5cf6)">KP</div>
+          <div>
+            <div class="feed-content"><strong>Kemi Peters</strong> found a lost <strong>Blue ID Card</strong> near New Hall</div>
+            <div class="feed-time">1 hour ago</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Marketplace Preview -->
+  <div class="section-header">
+    <div><div class="section-title">🛍️ Marketplace Highlights</div><div class="section-sub">Hot items from your campus</div></div>
+    <button class="btn btn-secondary btn-sm" onclick="showPage('market',null)">Browse All</button>
+  </div>
+  <div class="grid grid-auto" style="margin-bottom:28px">
+    <div class="market-item">
+      <div class="market-img"><div class="market-img-placeholder">💻</div><div class="market-img-badge"><span class="badge badge-red">Hot</span></div><div class="market-fav">❤️</div></div>
+      <div class="market-body">
+        <div class="market-title">MacBook Air M1 (8GB/256GB)</div>
+        <div class="market-price">₦480,000</div>
+        <div class="market-footer"><div class="market-location"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg> Hall 5</div><button class="btn btn-primary btn-sm" onclick="showToast('💬 Chat opened with seller!')">Chat</button></div>
+      </div>
+    </div>
+    <div class="market-item">
+      <div class="market-img"><div class="market-img-placeholder">📚</div><div class="market-img-badge"><span class="badge badge-blue">Books</span></div><div class="market-fav">🤍</div></div>
+      <div class="market-body">
+        <div class="market-title">Engineering Maths Bundle (4 books)</div>
+        <div class="market-price">₦12,500</div>
+        <div class="market-footer"><div class="market-location"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg> Faculty of Eng.</div><button class="btn btn-primary btn-sm" onclick="showToast('💬 Chat opened!')">Chat</button></div>
+      </div>
+    </div>
+    <div class="market-item">
+      <div class="market-img"><div class="market-img-placeholder">🎧</div><div class="market-img-badge"><span class="badge badge-purple">Electronics</span></div><div class="market-fav">🤍</div></div>
+      <div class="market-body">
+        <div class="market-title">Sony WH-1000XM4 Headphones</div>
+        <div class="market-price">₦95,000</div>
+        <div class="market-footer"><div class="market-location"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg> Student Union</div><button class="btn btn-primary btn-sm" onclick="showToast('💬 Chat opened!')">Chat</button></div>
+      </div>
+    </div>
+    <div class="market-item">
+      <div class="market-img"><div class="market-img-placeholder">🪑</div><div class="market-img-badge"><span class="badge badge-green">Hostel</span></div><div class="market-fav">🤍</div></div>
+      <div class="market-body">
+        <div class="market-title">Study Table + Chair (Like New)</div>
+        <div class="market-price">₦18,000</div>
+        <div class="market-footer"><div class="market-location"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg> Moremi Hall</div><button class="btn btn-primary btn-sm" onclick="showToast('💬 Chat opened!')">Chat</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Testimonials -->
+  <div class="section-header"><div class="section-title">⭐ What Students Say</div></div>
+  <div class="grid grid-3">
+    <div class="card">
+      <div style="color:var(--orange);font-size:1rem;margin-bottom:10px">★★★★★</div>
+      <p style="font-size:.85rem;color:var(--text-2);line-height:1.6;margin-bottom:12px">"Got my Calculus assignment done in 3 hours! The helper explained everything clearly. Worth every kobo."</p>
+      <div style="display:flex;align-items:center;gap:8px"><div class="avatar" style="width:30px;height:30px;font-size:.7rem">SO</div><div><div style="font-size:.8rem;font-weight:600">Seun Obi</div><div style="font-size:.72rem;color:var(--text-4)">CSC 200 · UNILAG</div></div></div>
+    </div>
+    <div class="card">
+      <div style="color:var(--orange);font-size:1rem;margin-bottom:10px">★★★★★</div>
+      <p style="font-size:.85rem;color:var(--text-2);line-height:1.6;margin-bottom:12px">"Sold my old laptop within 2 days of posting. The chat feature made it so easy to negotiate. Love this platform!"</p>
+      <div style="display:flex;align-items:center;gap:8px"><div class="avatar" style="width:30px;height:30px;font-size:.7rem;background:linear-gradient(135deg,#10b981,#06b6d4)">NK</div><div><div style="font-size:.8rem;font-weight:600">Ngozi Kalu</div><div style="font-size:.72rem;color:var(--text-4)">LAW 400 · UI</div></div></div>
+    </div>
+    <div class="card">
+      <div style="color:var(--orange);font-size:1rem;margin-bottom:10px">★★★★☆</div>
+      <p style="font-size:.85rem;color:var(--text-2);line-height:1.6;margin-bottom:12px">"The study materials library is insane. Downloaded 3 years worth of past questions in one afternoon. Game changer!"</p>
+      <div style="display:flex;align-items:center;gap:8px"><div class="avatar" style="width:30px;height:30px;font-size:.7rem;background:linear-gradient(135deg,#8b5cf6,#ec4899)">BB</div><div><div style="font-size:.8rem;font-weight:600">Bello Babatunde</div><div style="font-size:.72rem;color:var(--text-4)">EEE 300 · ABU</div></div></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- DASHBOARD PAGE -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="page" id="page-dashboard">
+  <div class="section-header" style="margin-bottom:24px">
+    <div><div class="section-title" style="font-size:1.4rem">Good morning, Adebayo 👋</div><div class="section-sub">Here's your activity summary for today</div></div>
+    <button class="btn btn-primary btn-sm" onclick="openModal('postAssignment')">+ New Post</button>
+  </div>
+
+  <div class="grid grid-4" style="margin-bottom:24px">
+    <div class="stat-card"><div class="stat-icon blue">📋</div><div><div class="stat-value">3</div><div class="stat-label">Active Assignments</div></div><div class="stat-change">2 in progress</div></div>
+    <div class="stat-card"><div class="stat-icon green">💰</div><div><div class="stat-value">₦4,200</div><div class="stat-label">Wallet Balance</div></div><div class="stat-change">▲ ₦1,500 this week</div></div>
+    <div class="stat-card"><div class="stat-icon cyan">🛒</div><div><div class="stat-value">5</div><div class="stat-label">Marketplace Items</div></div><div class="stat-change">1 sold this week</div></div>
+    <div class="stat-card"><div class="stat-icon purple">⭐</div><div><div class="stat-value">4.8</div><div class="stat-label">Your Rating</div></div><div class="stat-change">Based on 24 reviews</div></div>
+  </div>
+
+  <div class="grid grid-2" style="margin-bottom:24px">
+    <div class="card">
+      <div class="section-header" style="margin-bottom:16px"><div class="section-title" style="font-size:1rem">My Assignments</div><button class="btn btn-secondary btn-sm" onclick="showPage('assignments',null)">View All</button></div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:var(--bg3);border-radius:10px">
+          <div><div style="font-size:.85rem;font-weight:600">Calculus HW #3</div><div style="font-size:.72rem;color:var(--text-3)">Posted by you · Due in 2 days</div></div>
+          <span class="badge badge-orange">In Progress</span>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:var(--bg3);border-radius:10px">
+          <div><div style="font-size:.85rem;font-weight:600">Python Project Help</div><div style="font-size:.72rem;color:var(--text-3)">Accepted · Chidi is helping</div></div>
+          <span class="badge badge-blue">Active</span>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:var(--bg3);border-radius:10px">
+          <div><div style="font-size:.85rem;font-weight:600">Economics Essay</div><div style="font-size:.72rem;color:var(--text-3)">Completed · Rate your helper</div></div>
+          <span class="badge badge-green">Completed ✓</span>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="section-header" style="margin-bottom:16px"><div class="section-title" style="font-size:1rem">My Reputation</div></div>
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px">
+        <div style="position:relative;width:64px;height:64px">
+          <svg viewBox="0 0 64 64" style="width:64px;height:64px;transform:rotate(-90deg)">
+            <circle cx="32" cy="32" r="26" fill="none" stroke="var(--border)" stroke-width="6"/>
+            <circle cx="32" cy="32" r="26" fill="none" stroke="var(--blue-600)" stroke-width="6" stroke-dasharray="163" stroke-dashoffset="33" stroke-linecap="round"/>
+          </svg>
+          <div style="position:absolute;inset:0;display:grid;place-items:center;font-family:'Syne',sans-serif;font-size:.9rem;font-weight:800;color:var(--text-1)">4.8</div>
+        </div>
+        <div style="flex:1">
+          <div style="font-size:.85rem;color:var(--text-2);margin-bottom:6px">Reputation Score</div>
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+            <div style="font-size:.75rem;color:var(--text-3);width:50px">Helpful</div>
+            <div class="progress" style="flex:1"><div class="progress-fill" style="width:92%"></div></div>
+            <div style="font-size:.72rem;color:var(--text-3)">92%</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+            <div style="font-size:.75rem;color:var(--text-3);width:50px">On Time</div>
+            <div class="progress" style="flex:1"><div class="progress-fill" style="width:85%"></div></div>
+            <div style="font-size:.72rem;color:var(--text-3)">85%</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <div style="font-size:.75rem;color:var(--text-3);width:50px">Quality</div>
+            <div class="progress" style="flex:1"><div class="progress-fill" style="width:96%"></div></div>
+            <div style="font-size:.72rem;color:var(--text-3)">96%</div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <span class="badge badge-blue">✓ Verified Student</span>
+        <span class="badge badge-green">⭐ Top Helper</span>
+        <span class="badge badge-purple">🚀 Power Seller</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-header" style="margin-bottom:16px"><div class="section-title" style="font-size:1rem">Recent Transactions</div></div>
+  <div class="tx-list">
+    <div class="tx-item"><div class="tx-icon" style="background:rgba(16,185,129,.12);font-size:1.1rem">💰</div><div class="tx-info"><div class="tx-title">Assignment Help Payment</div><div class="tx-date">Today, 2:34 PM</div></div><div class="tx-amount cr">+₦3,500</div></div>
+    <div class="tx-item"><div class="tx-icon" style="background:rgba(239,68,68,.12);font-size:1.1rem">🛒</div><div class="tx-info"><div class="tx-title">Marketplace Purchase - Textbook</div><div class="tx-date">Yesterday, 11:20 AM</div></div><div class="tx-amount dr">-₦5,500</div></div>
+    <div class="tx-item"><div class="tx-icon" style="background:rgba(59,130,246,.12);font-size:1.1rem">⚡</div><div class="tx-info"><div class="tx-title">Service Payment - Graphic Design</div><div class="tx-date">March 11, 4:00 PM</div></div><div class="tx-amount cr">+₦2,000</div></div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- ASSIGNMENTS PAGE -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="page" id="page-assignments">
+  <div class="section-header" style="margin-bottom:20px">
+    <div><div class="section-title" style="font-size:1.3rem">📚 Assignment Help Marketplace</div><div class="section-sub">Connect with students who can help you</div></div>
+    <button class="btn btn-primary" onclick="openModal('postAssignment')">+ Post Assignment</button>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active">All (48)</div>
+    <div class="tab">Open (32)</div>
+    <div class="tab">In Progress (12)</div>
+    <div class="tab">Completed (4)</div>
+  </div>
+
+  <div style="display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap">
+    <select class="form-select" style="max-width:160px">
+      <option>All Subjects</option><option>Mathematics</option><option>Computer Science</option><option>Economics</option><option>Physics</option><option>Chemistry</option><option>Engineering</option><option>Law</option>
+    </select>
+    <select class="form-select" style="max-width:160px">
+      <option>Sort: Newest</option><option>Sort: Reward ↑</option><option>Sort: Deadline ↑</option>
+    </select>
+    <select class="form-select" style="max-width:160px">
+      <option>Any Reward</option><option>Under ₦2,000</option><option>₦2,000–₦5,000</option><option>Over ₦5,000</option>
+    </select>
+  </div>
+
+  <div class="grid grid-2">
+    <div class="assignment-card">
+      <div class="ac-header">
+        <div><div class="ac-subject">Mathematics</div><div class="ac-title">Differential Equations Homework Set 4</div></div>
+        <div class="ac-reward">₦4,500</div>
+      </div>
+      <div class="ac-desc">Need complete solutions with step-by-step workings for 10 ODE problems. Must submit by tomorrow 10 AM.</div>
+      <div class="ac-footer">
+        <div class="ac-meta"><span class="ac-meta-item">⏰ 8h left</span><span class="badge badge-orange">Urgent</span></div>
+        <div style="display:flex;gap:6px">
+          <button class="btn btn-secondary btn-sm" onclick="showPage('messages',null)">💬</button>
+          <button class="btn btn-primary btn-sm" onclick="showToast('🎉 Assignment accepted! Opening chat...')">Accept</button>
+        </div>
+      </div>
+    </div>
+    <div class="assignment-card">
+      <div class="ac-header">
+        <div><div class="ac-subject">Computer Science</div><div class="ac-title">Python Flask REST API Development</div></div>
+        <div class="ac-reward">₦7,000</div>
+      </div>
+      <div class="ac-desc">Build a complete CRUD API with JWT authentication. PostgreSQL backend required. Clean code & documentation needed.</div>
+      <div class="ac-footer">
+        <div class="ac-meta"><span class="ac-meta-item">📅 5 days left</span><span class="badge badge-blue">Open</span></div>
+        <div style="display:flex;gap:6px">
+          <button class="btn btn-secondary btn-sm">💬</button>
+          <button class="btn btn-primary btn-sm" onclick="showToast('🎉 Accepted!')">Accept</button>
+        </div>
+      </div>
+    </div>
+    <div class="assignment-card">
+      <div class="ac-header">
+        <div><div class="ac-subject">Economics</div><div class="ac-title">Macroeconomic Policy Analysis Essay</div></div>
+        <div class="ac-reward">₦2,800</div>
+      </div>
+      <div class="ac-desc">2000-word essay on Nigerian monetary policy 2015–2024. APA referencing. Plagiarism-free required.</div>
+      <div class="ac-footer">
+        <div class="ac-meta"><span class="ac-meta-item">📅 2 days left</span><span class="badge badge-green">Open</span></div>
+        <div style="display:flex;gap:6px">
+          <button class="btn btn-secondary btn-sm">💬</button>
+          <button class="btn btn-primary btn-sm" onclick="showToast('🎉 Accepted!')">Accept</button>
+        </div>
+      </div>
+    </div>
+    <div class="assignment-card">
+      <div class="ac-header">
+        <div><div class="ac-subject">Physics</div><div class="ac-title">Quantum Mechanics Problem Set</div></div>
+        <div class="ac-reward">₦5,500</div>
+      </div>
+      <div class="ac-desc">15 problems from Griffiths Introduction to Quantum Mechanics Chapter 2-4. Show all mathematical derivations.</div>
+      <div class="ac-footer">
+        <div class="ac-meta"><span class="ac-meta-item">📅 3 days left</span><span class="badge badge-blue">Open</span></div>
+        <div style="display:flex;gap:6px">
+          <button class="btn btn-secondary btn-sm">💬</button>
+          <button class="btn btn-primary btn-sm" onclick="showToast('🎉 Accepted!')">Accept</button>
+        </div>
+      </div>
+    </div>
+    <div class="assignment-card">
+      <div class="ac-header">
+        <div><div class="ac-subject">Law</div><div class="ac-title">Contract Law Case Analysis</div></div>
+        <div class="ac-reward">₦3,200</div>
+      </div>
+      <div class="ac-desc">Analyze 3 Nigerian court cases on offer and acceptance. IRAC format. 1500 words minimum per case.</div>
+      <div class="ac-footer">
+        <div class="ac-meta"><span class="ac-meta-item">📅 1 week left</span><span class="badge badge-green">Open</span></div>
+        <div style="display:flex;gap:6px">
+          <button class="btn btn-secondary btn-sm">💬</button>
+          <button class="btn btn-primary btn-sm" onclick="showToast('🎉 Accepted!')">Accept</button>
+        </div>
+      </div>
+    </div>
+    <div class="assignment-card">
+      <div class="ac-header">
+        <div><div class="ac-subject">Engineering</div><div class="ac-title">Circuit Analysis & Design Report</div></div>
+        <div class="ac-reward">₦6,000</div>
+      </div>
+      <div class="ac-desc">Design and simulate an RC low-pass filter. Include MATLAB simulation, theoretical calculations, and analysis report.</div>
+      <div class="ac-footer">
+        <div class="ac-meta"><span class="ac-meta-item">📅 4 days left</span><span class="badge badge-orange">Urgent</span></div>
+        <div style="display:flex;gap:6px">
+          <button class="btn btn-secondary btn-sm">💬</button>
+          <button class="btn btn-primary btn-sm" onclick="showToast('🎉 Accepted!')">Accept</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- MARKETPLACE PAGE -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="page" id="page-market">
+  <div class="section-header" style="margin-bottom:20px">
+    <div><div class="section-title" style="font-size:1.3rem">🛍️ Student Marketplace</div><div class="section-sub">Buy and sell within your campus community</div></div>
+    <button class="btn btn-primary" onclick="openModal('sellItem')">+ Sell Item</button>
+  </div>
+
+  <div style="display:flex;gap:8px;margin-bottom:18px;overflow-x:auto;padding-bottom:4px">
+    <button class="btn btn-primary btn-sm">All</button>
+    <button class="btn btn-secondary btn-sm">📚 Books</button>
+    <button class="btn btn-secondary btn-sm">💻 Electronics</button>
+    <button class="btn btn-secondary btn-sm">🏠 Hostel Items</button>
+    <button class="btn btn-secondary btn-sm">👕 Clothes</button>
+    <button class="btn btn-secondary btn-sm">📱 Gadgets</button>
+  </div>
+
+  <div class="grid grid-auto">
+    <div class="market-item"><div class="market-img"><div class="market-img-placeholder">💻</div><div class="market-img-badge"><span class="badge badge-red">Hot</span></div><div class="market-fav" onclick="this.textContent=this.textContent=='❤️'?'🤍':'❤️'">❤️</div></div><div class="market-body"><div class="market-title">MacBook Air M1 (8GB/256GB)</div><div class="market-price">₦480,000</div><div class="market-footer"><div class="market-location"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width:12px;height:12px"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Hall 5</div><button class="btn btn-primary btn-sm" onclick="showToast('💬 Chat opened!')">Chat</button></div></div></div>
+    <div class="market-item"><div class="market-img"><div class="market-img-placeholder">📚</div><div class="market-img-badge"><span class="badge badge-blue">Books</span></div><div class="market-fav" onclick="this.textContent=this.textContent=='🤍'?'❤️':'🤍'">🤍</div></div><div class="market-body"><div class="market-title">Engineering Maths Bundle (4 books)</div><div class="market-price">₦12,500</div><div class="market-footer"><div class="market-location"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width:12px;height:12px"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Eng. Faculty</div><button class="btn btn-primary btn-sm" onclick="showToast('💬 Chat opened!')">Chat</button></div></div></div>
+    <div class="market-item"><div class="market-img"><div class="market-img-placeholder">🎧</div><div class="market-img-badge"><span class="badge badge-purple">Electronics</span></div><div class="market-fav" onclick="this.textContent=this.textContent=='🤍'?'❤️':'🤍'">🤍</div></div><div class="market-body"><div class="market-title">Sony WH-1000XM4 Headphones</div><div class="market-price">₦95,000</div><div class="market-footer"><div class="market-location"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width:12px;height:12px"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>SUB</div><button class="btn btn-primary btn-sm" onclick="showToast('💬 Chat opened!')">Chat</button></div></div></div>
+    <div class="market-item"><div class="market-img"><div class="market-img-placeholder">🪑</div><div class="market-img-badge"><span class="badge badge-green">Hostel</span></div><div class="market-fav" onclick="this.textContent=this.textContent=='🤍'?'❤️':'🤍'">🤍</div></div><div class="market-body"><div class="market-title">Study Table + Chair Set</div><div class="market-price">₦18,000</div><div class="market-footer"><div class="market-location"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width:12px;height:12px"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Moremi</div><button class="btn btn-primary btn-sm" onclick="showToast('💬 Chat opened!')">Chat</button></div></div></div>
+    <div class="market-item"><div class="market-img"><div class="market-img-placeholder">📱</div><div class="market-img-badge"><span class="badge badge-orange">Gadgets</span></div><div class="market-fav" onclick="this.textContent=this.textContent=='🤍'?'❤️':'🤍'">🤍</div></div><div class="market-body"><div class="market-title">Samsung Galaxy S23 (256GB)</div><div class="market-price">₦180,000</div><div class="market-footer"><div class="market-location"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width:12px;height:12px"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Hall 2</div><button class="btn btn-primary btn-sm" onclick="showToast('💬 Chat opened!')">Chat</button></div></div></div>
+    <div class="market-item"><div class="market-img"><div class="market-img-placeholder">👕</div><div class="market-img-badge"><span class="badge badge-cyan">Clothes</span></div><div class="market-fav" onclick="this.textContent=this.textContent=='🤍'?'❤️':'🤍'">🤍</div></div><div class="market-body"><div class="market-title">Senate Gown + Hood (Size M)</div><div class="market-price">₦22,000</div><div class="market-footer"><div class="market-location"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width:12px;height:12px"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Faculty Gate</div><button class="btn btn-primary btn-sm" onclick="showToast('💬 Chat opened!')">Chat</button></div></div></div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- STUDY MATERIALS PAGE -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="page" id="page-study">
+  <div class="section-header" style="margin-bottom:20px">
+    <div><div class="section-title" style="font-size:1.3rem">📖 Study Materials Library</div><div class="section-sub">1,248 materials uploaded by your peers</div></div>
+    <button class="btn btn-primary" onclick="openModal('uploadMaterial')">+ Upload Material</button>
+  </div>
+
+  <div class="ai-box" style="margin-bottom:20px">
+    <div class="ai-header"><div class="ai-icon">🤖</div><div><div class="ai-title">AI Study Helper</div><div class="ai-subtitle">Ask me to explain any topic from these materials</div></div></div>
+    <div class="ai-input-row">
+      <input type="text" class="ai-input" id="studyAiInput" placeholder="e.g. Explain integration by parts from MTH 201…">
+      <button class="btn btn-primary" onclick="askAI('study')">Ask AI</button>
+    </div>
+    <div class="ai-response" id="studyAiResponse"></div>
+  </div>
+
+  <div class="section-header"><div class="section-title" style="font-size:1rem">🔥 Most Downloaded</div></div>
+  <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:24px">
+    <div class="study-card"><div class="study-icon pdf">📄</div><div class="study-body"><div class="study-title">MTH 201 – Calculus Full Notes + Past Questions (2018–2024)</div><div class="study-course">MTH 201 · Mathematics</div><div class="study-meta"><span class="study-meta-item">⬇️ 2,847 downloads</span><span class="study-meta-item">⭐ 4.9</span><span class="study-meta-item">📦 12.4 MB</span><span class="study-meta-item">Free</span></div></div><button class="btn btn-primary btn-sm" onclick="showToast('⬇️ Download started!')">Download</button></div>
+    <div class="study-card"><div class="study-icon doc">📘</div><div class="study-body"><div class="study-title">EEE 305 – Circuit Theory Full Lecture Notes</div><div class="study-course">EEE 305 · Electrical Engineering</div><div class="study-meta"><span class="study-meta-item">⬇️ 1,923 downloads</span><span class="study-meta-item">⭐ 4.7</span><span class="study-meta-item">📦 8.2 MB</span><span class="study-meta-item">Free</span></div></div><button class="btn btn-primary btn-sm" onclick="showToast('⬇️ Download started!')">Download</button></div>
+    <div class="study-card"><div class="study-icon ppt">📊</div><div class="study-body"><div class="study-title">CSC 304 – Data Structures & Algorithms Slides</div><div class="study-course">CSC 304 · Computer Science</div><div class="study-meta"><span class="study-meta-item">⬇️ 1,640 downloads</span><span class="study-meta-item">⭐ 4.8</span><span class="study-meta-item">📦 5.6 MB</span><span class="study-meta-item">Free</span></div></div><button class="btn btn-primary btn-sm" onclick="showToast('⬇️ Download started!')">Download</button></div>
+    <div class="study-card"><div class="study-icon pdf">📄</div><div class="study-body"><div class="study-title">BIO 201 – Microbiology Complete Study Guide</div><div class="study-course">BIO 201 · Biological Sciences</div><div class="study-meta"><span class="study-meta-item">⬇️ 1,210 downloads</span><span class="study-meta-item">⭐ 4.6</span><span class="study-meta-item">📦 9.1 MB</span><span class="study-meta-item">Free</span></div></div><button class="btn btn-primary btn-sm" onclick="showToast('⬇️ Download started!')">Download</button></div>
+    <div class="study-card"><div class="study-icon doc">📘</div><div class="study-body"><div class="study-title">ECO 301 – Nigerian Economic Development (1960–2023)</div><div class="study-course">ECO 301 · Economics</div><div class="study-meta"><span class="study-meta-item">⬇️ 987 downloads</span><span class="study-meta-item">⭐ 4.5</span><span class="study-meta-item">📦 6.8 MB</span><span class="study-meta-item">Free</span></div></div><button class="btn btn-primary btn-sm" onclick="showToast('⬇️ Download started!')">Download</button></div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SERVICES PAGE -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="page" id="page-services">
+  <div class="section-header" style="margin-bottom:20px">
+    <div><div class="section-title" style="font-size:1.3rem">⚡ Student Gig Marketplace</div><div class="section-sub">Services offered by your fellow students</div></div>
+    <button class="btn btn-primary" onclick="openModal('offerService')">+ Offer Service</button>
+  </div>
+
+  <div style="display:flex;gap:8px;margin-bottom:20px;overflow-x:auto;padding-bottom:4px">
+    <button class="btn btn-primary btn-sm">All Services</button>
+    <button class="btn btn-secondary btn-sm">✍️ Academic</button>
+    <button class="btn btn-secondary btn-sm">🎨 Design</button>
+    <button class="btn btn-secondary btn-sm">💻 Tech</button>
+    <button class="btn btn-secondary btn-sm">🧺 Lifestyle</button>
+    <button class="btn btn-secondary btn-sm">✂️ Personal</button>
+  </div>
+
+  <div class="grid grid-auto">
+    <div class="gig-card"><div class="gig-banner gig-banner-1">✍️</div><div class="gig-body"><div class="gig-provider"><div class="avatar" style="width:24px;height:24px;font-size:.65rem">AO</div><span class="gig-provider-name">Adebayo O.</span><span class="badge badge-blue" style="margin-left:auto">✓ Verified</span></div><div class="gig-title">I will write and proofread your academic essays and reports</div><div class="gig-footer"><div class="gig-price">₦2,000 <span>/ essay</span></div><div class="stars">★★★★★ <span style="color:var(--text-3);font-weight:400">(38)</span></div></div><button class="btn btn-primary btn-sm" style="width:100%;margin-top:10px;justify-content:center" onclick="showToast('💬 Contacting Adebayo...')">Contact</button></div></div>
+    <div class="gig-card"><div class="gig-banner gig-banner-2">🎨</div><div class="gig-body"><div class="gig-provider"><div class="avatar" style="width:24px;height:24px;font-size:.65rem;background:linear-gradient(135deg,#8b5cf6,#ec4899)">FK</div><span class="gig-provider-name">Funke K.</span><span class="badge badge-green" style="margin-left:auto">⭐ Top</span></div><div class="gig-title">Professional logo design & brand identity for your project</div><div class="gig-footer"><div class="gig-price">₦5,000 <span>/ logo</span></div><div class="stars">★★★★★ <span style="color:var(--text-3);font-weight:400">(61)</span></div></div><button class="btn btn-primary btn-sm" style="width:100%;margin-top:10px;justify-content:center" onclick="showToast('💬 Contacting Funke...')">Contact</button></div></div>
+    <div class="gig-card"><div class="gig-banner gig-banner-3">💻</div><div class="gig-body"><div class="gig-provider"><div class="avatar" style="width:24px;height:24px;font-size:.65rem;background:linear-gradient(135deg,#10b981,#06b6d4)">CB</div><span class="gig-provider-name">Chidi B.</span><span class="badge badge-blue" style="margin-left:auto">✓ Verified</span></div><div class="gig-title">Build your web app, fix bugs, or teach you programming</div><div class="gig-footer"><div class="gig-price">₦8,000 <span>/ project</span></div><div class="stars">★★★★☆ <span style="color:var(--text-3);font-weight:400">(29)</span></div></div><button class="btn btn-primary btn-sm" style="width:100%;margin-top:10px;justify-content:center" onclick="showToast('💬 Contacting Chidi...')">Contact</button></div></div>
+    <div class="gig-card"><div class="gig-banner gig-banner-4">🧺</div><div class="gig-body"><div class="gig-provider"><div class="avatar" style="width:24px;height:24px;font-size:.65rem;background:linear-gradient(135deg,#f59e0b,#ef4444)">TK</div><span class="gig-provider-name">Tunde K.</span></div><div class="gig-title">Laundry service — pickup, wash, iron & delivery to your room</div><div class="gig-footer"><div class="gig-price">₦1,500 <span>/ load</span></div><div class="stars">★★★★★ <span style="color:var(--text-3);font-weight:400">(112)</span></div></div><button class="btn btn-primary btn-sm" style="width:100%;margin-top:10px;justify-content:center" onclick="showToast('💬 Contacting Tunde...')">Contact</button></div></div>
+    <div class="gig-card"><div class="gig-banner gig-banner-1">✂️</div><div class="gig-body"><div class="gig-provider"><div class="avatar" style="width:24px;height:24px;font-size:.65rem;background:linear-gradient(135deg,#6366f1,#06b6d4)">MA</div><span class="gig-provider-name">Mike A.</span></div><div class="gig-title">Haircut & barbing at your hostel (lineup, fade, cut)</div><div class="gig-footer"><div class="gig-price">₦800 <span>/ cut</span></div><div class="stars">★★★★☆ <span style="color:var(--text-3);font-weight:400">(47)</span></div></div><button class="btn btn-primary btn-sm" style="width:100%;margin-top:10px;justify-content:center" onclick="showToast('💬 Contacting Mike...')">Contact</button></div></div>
+    <div class="gig-card"><div class="gig-banner gig-banner-2">🖨️</div><div class="gig-body"><div class="gig-provider"><div class="avatar" style="width:24px;height:24px;font-size:.65rem;background:linear-gradient(135deg,#ec4899,#8b5cf6)">NA</div><span class="gig-provider-name">Ngozi A.</span></div><div class="gig-title">Typing, formatting & printing services — fast turnaround</div><div class="gig-footer"><div class="gig-price">₦500 <span>/ page</span></div><div class="stars">★★★★★ <span style="color:var(--text-3);font-weight:400">(88)</span></div></div><button class="btn btn-primary btn-sm" style="width:100%;margin-top:10px;justify-content:center" onclick="showToast('💬 Contacting Ngozi...')">Contact</button></div></div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- LOST & FOUND PAGE -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="page" id="page-lostfound">
+  <div class="section-header" style="margin-bottom:20px">
+    <div><div class="section-title" style="font-size:1.3rem">🔍 Lost & Found</div><div class="section-sub">Help your campus community recover lost items</div></div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-danger btn-sm" onclick="openModal('lostItem')">📢 Report Lost</button>
+      <button class="btn btn-success btn-sm" onclick="openModal('foundItem')">✅ I Found Something</button>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active">All (28)</div>
+    <div class="tab">Lost (18)</div>
+    <div class="tab">Found (10)</div>
+    <div class="tab">Reunited ✓ (42)</div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <div class="lf-card"><div class="lf-icon">🪪</div><div style="flex:1"><div class="lf-type lost">Lost</div><div class="lf-title">UNILAG Student ID Card</div><div class="lf-meta"><span>📍 Near Babs Fafunwa Auditorium</span><span>🕐 2 hours ago</span></div><div style="font-size:.78rem;color:var(--text-3);margin-top:4px">Matric No: 190601xxx. Black card with photo. Very urgent — need for exams!</div></div><button class="btn btn-primary btn-sm" onclick="showToast('📞 Contact info sent!')">Contact Owner</button></div>
+    <div class="lf-card"><div class="lf-icon">📱</div><div style="flex:1"><div class="lf-type found">Found</div><div class="lf-title">iPhone 14 (Blue, cracked screen)</div><div class="lf-meta"><span>📍 Faculty of Science cafeteria</span><span>🕐 5 hours ago</span></div><div style="font-size:.78rem;color:var(--text-3);margin-top:4px">Found after lunch. Phone is locked. Please describe your lock screen to claim.</div></div><button class="btn btn-success btn-sm" onclick="showToast('📞 Contact info sent!')">I Own This</button></div>
+    <div class="lf-card"><div class="lf-icon">🎒</div><div style="flex:1"><div class="lf-type lost">Lost</div><div class="lf-title">Black JanSport Backpack</div><div class="lf-meta"><span>📍 Main Library reading room</span><span>🕐 Yesterday</span></div><div style="font-size:.78rem;color:var(--text-3);margin-top:4px">Contains laptop, textbooks, and notes. Very important. Reward of ₦5,000 offered!</div></div><button class="btn btn-primary btn-sm" onclick="showToast('📞 Contact info sent!')">Contact Owner</button></div>
+    <div class="lf-card"><div class="lf-icon">🔑</div><div style="flex:1"><div class="lf-type found">Found</div><div class="lf-title">Set of Keys with Blue Keychain</div><div class="lf-meta"><span>📍 Hostel Block C staircase</span><span>🕐 Yesterday</span></div><div style="font-size:.78rem;color:var(--text-3);margin-top:4px">3 keys on a keychain. Deposited with the hostel attendant at Block C reception.</div></div><button class="btn btn-success btn-sm" onclick="showToast('📞 Contact info sent!')">I Own This</button></div>
+    <div class="lf-card"><div class="lf-icon">👓</div><div style="flex:1"><div class="lf-type lost">Lost</div><div class="lf-title">Prescription Glasses (Round, Tortoise Frame)</div><div class="lf-meta"><span>📍 Engineering Lecture Hall 2</span><span>🕐 2 days ago</span></div><div style="font-size:.78rem;color:var(--text-3);margin-top:4px">Can't see without them! Badly needed. Please check around ELH 2 and nearby classrooms.</div></div><button class="btn btn-primary btn-sm" onclick="showToast('📞 Contact info sent!')">Contact Owner</button></div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- MESSAGES PAGE -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="page" id="page-messages">
+  <div style="margin-bottom:16px">
+    <div class="section-title" style="font-size:1.3rem">💬 Messages</div>
+  </div>
+  <div class="chat-layout">
+    <div class="chat-list">
+      <div class="chat-list-header">Conversations</div>
+      <div class="chat-item active-chat">
+        <div class="avatar" style="width:32px;height:32px;font-size:.75rem;background:linear-gradient(135deg,#10b981,#06b6d4)">CB</div>
+        <div class="chat-item-info"><div class="chat-item-name">Chidi Bosah</div><div class="chat-item-preview">I'll finish the API by tomorrow 🔧</div></div>
+        <div class="chat-item-meta"><div class="chat-time">2m</div><span class="nav-badge" style="position:static;font-size:.6rem;min-width:16px;padding:1px 5px">2</span></div>
+      </div>
+      <div class="chat-item">
+        <div class="avatar" style="width:32px;height:32px;font-size:.75rem;background:linear-gradient(135deg,#8b5cf6,#ec4899)">FK</div>
+        <div class="chat-item-info"><div class="chat-item-name">Funke Kalu</div><div class="chat-item-preview">Logo is ready! Check your email</div></div>
+        <div class="chat-item-meta"><div class="chat-time">1h</div></div>
+      </div>
+      <div class="chat-item">
+        <div class="avatar" style="width:32px;height:32px;font-size:.75rem;background:linear-gradient(135deg,#f59e0b,#ef4444)">TK</div>
+        <div class="chat-item-info"><div class="chat-item-name">Tunde Kolade</div><div class="chat-item-preview">About the MacBook listing...</div></div>
+        <div class="chat-item-meta"><div class="chat-time">3h</div><span class="nav-badge" style="position:static;font-size:.6rem;min-width:16px;padding:1px 5px">1</span></div>
+      </div>
+      <div class="chat-item">
+        <div class="avatar" style="width:32px;height:32px;font-size:.75rem">SO</div>
+        <div class="chat-item-info"><div class="chat-item-name">Seun Obi</div><div class="chat-item-preview">Can you help with my Calculus?</div></div>
+        <div class="chat-item-meta"><div class="chat-time">1d</div></div>
+      </div>
+      <div class="chat-item">
+        <div class="avatar" style="width:32px;height:32px;font-size:.75rem;background:linear-gradient(135deg,#6366f1,#8b5cf6)">FA</div>
+        <div class="chat-item-info"><div class="chat-item-name">Fatima Aliyu</div><div class="chat-item-preview">Thanks for the study notes! 🙏</div></div>
+        <div class="chat-item-meta"><div class="chat-time">2d</div></div>
+      </div>
+    </div>
+    <div class="chat-area">
+      <div class="chat-header">
+        <div class="avatar" style="width:34px;height:34px;font-size:.8rem;background:linear-gradient(135deg,#10b981,#06b6d4)">CB</div>
+        <div style="flex:1"><div style="font-weight:600;font-size:.9rem">Chidi Bosah</div><div style="font-size:.72rem;color:var(--green)">● Online — CSC 400</div></div>
+        <div style="display:flex;gap:6px">
+          <button class="icon-btn btn-sm">📞</button>
+          <button class="icon-btn btn-sm">📹</button>
+        </div>
+      </div>
+      <div class="chat-messages" id="chatMessages">
+        <div style="text-align:center;font-size:.72rem;color:var(--text-4);padding:8px">Today</div>
+        <div class="msg">
+          <div class="avatar" style="width:26px;height:26px;font-size:.65rem;background:linear-gradient(135deg,#10b981,#06b6d4);flex-shrink:0">CB</div>
+          <div><div class="msg-bubble">Hey! I've accepted your Python Flask project. Should be done by tomorrow evening 🚀</div><div class="msg-time">2:14 PM</div></div>
+        </div>
+        <div class="msg sent">
+          <div class="avatar" style="width:26px;height:26px;font-size:.65rem;flex-shrink:0">AO</div>
+          <div><div class="msg-bubble">That's great! Please make sure to include the JWT auth and full CRUD for users and posts.</div><div class="msg-time">2:16 PM</div></div>
+        </div>
+        <div class="msg">
+          <div class="avatar" style="width:26px;height:26px;font-size:.65rem;background:linear-gradient(135deg,#10b981,#06b6d4);flex-shrink:0">CB</div>
+          <div><div class="msg-bubble">Sure thing! I'll add JWT, CRUD, and also write Postman documentation for all endpoints. Full professional setup 💪</div><div class="msg-time">2:18 PM</div></div>
+        </div>
+        <div class="msg sent">
+          <div class="avatar" style="width:26px;height:26px;font-size:.65rem;flex-shrink:0">AO</div>
+          <div><div class="msg-bubble">Perfect! Payment of ₦7,000 will be released once it's verified ✅</div><div class="msg-time">2:19 PM</div></div>
+        </div>
+        <div class="msg">
+          <div class="avatar" style="width:26px;height:26px;font-size:.65rem;background:linear-gradient(135deg,#10b981,#06b6d4);flex-shrink:0">CB</div>
+          <div><div class="msg-bubble">I'll finish the API by tomorrow 🔧</div><div class="msg-time">2:31 PM</div></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;padding:0 8px">
+          <div class="avatar" style="width:22px;height:22px;font-size:.6rem;background:linear-gradient(135deg,#10b981,#06b6d4)">CB</div>
+          <div style="background:var(--bg3);padding:8px 12px;border-radius:12px;font-size:.8rem;color:var(--text-3)">typing<span id="typingDots">...</span></div>
+        </div>
+      </div>
+      <div class="chat-input-area">
+        <textarea class="chat-input" rows="1" placeholder="Type a message…" id="chatInput" onkeydown="sendMessage(event)"></textarea>
+        <button class="btn btn-primary btn-icon" onclick="sendChatMessage()">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width:16px;height:16px"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- AI ASSISTANT PAGE -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="page" id="page-ai">
+  <div class="section-header" style="margin-bottom:20px">
+    <div><div class="section-title" style="font-size:1.3rem">🤖 AI Assignment Helper</div><div class="section-sub">Powered by Campus AI — explain topics, understand assignments</div></div>
+  </div>
+
+  <div class="ai-box" style="margin-bottom:20px">
+    <div class="ai-header"><div class="ai-icon">✨</div><div><div class="ai-title">Ask me anything academic</div><div class="ai-subtitle">Explain topics, analyze problems, suggest study approaches</div></div></div>
+    <div class="ai-input-row">
+      <input type="text" class="ai-input" id="mainAiInput" placeholder="e.g. Explain the chain rule in calculus with examples…">
+      <button class="btn btn-primary" onclick="askAI('main')">Ask AI ✨</button>
+    </div>
+    <div class="ai-chips">
+      <div class="ai-chip" onclick="setAiPrompt('Explain the chain rule in calculus')">Explain chain rule</div>
+      <div class="ai-chip" onclick="setAiPrompt('What is Object Oriented Programming?')">What is OOP?</div>
+      <div class="ai-chip" onclick="setAiPrompt('Summarize Nigerian independence history')">Nigerian history</div>
+      <div class="ai-chip" onclick="setAiPrompt('How does Newton\'s second law work?')">Newton\'s 2nd Law</div>
+      <div class="ai-chip" onclick="setAiPrompt('Explain supply and demand curves')">Supply & Demand</div>
+    </div>
+    <div class="ai-response" id="mainAiResponse"></div>
+  </div>
+
+  <div class="section-header"><div class="section-title" style="font-size:1rem">📚 Smart Recommendations</div></div>
+  <div class="grid grid-3">
+    <div class="card" style="cursor:pointer;transition:all var(--transition)" onmouseenter="this.style.transform='translateY(-2px)'" onmouseleave="this.style.transform='translateY(0)'">
+      <div style="font-size:1.5rem;margin-bottom:10px">🧮</div>
+      <div style="font-size:.85rem;font-weight:600;margin-bottom:6px">Calculus Study Plan</div>
+      <div style="font-size:.78rem;color:var(--text-3);line-height:1.6">Based on your MTH 201 downloads, here's a 2-week study plan to ace your exams.</div>
+      <button class="btn btn-outline btn-sm" style="margin-top:12px" onclick="showToast('📋 Study plan generated!')">Generate Plan</button>
+    </div>
+    <div class="card" style="cursor:pointer;transition:all var(--transition)" onmouseenter="this.style.transform='translateY(-2px)'" onmouseleave="this.style.transform='translateY(0)'">
+      <div style="font-size:1.5rem;margin-bottom:10px">🐍</div>
+      <div style="font-size:.85rem;font-weight:600;margin-bottom:6px">Python Coding Practice</div>
+      <div style="font-size:.78rem;color:var(--text-3);line-height:1.6">Practice exercises matching your CSC assignments. Beginner to advanced level problems.</div>
+      <button class="btn btn-outline btn-sm" style="margin-top:12px" onclick="showToast('💻 Practice mode started!')">Start Practice</button>
+    </div>
+    <div class="card" style="cursor:pointer;transition:all var(--transition)" onmouseenter="this.style.transform='translateY(-2px)'" onmouseleave="this.style.transform='translateY(0)'">
+      <div style="font-size:1.5rem;margin-bottom:10px">📝</div>
+      <div style="font-size:.85rem;font-weight:600;margin-bottom:6px">Essay Writing Guide</div>
+      <div style="font-size:.78rem;color:var(--text-3);line-height:1.6">AI-powered guide for academic essay writing, referencing, and structure improvement.</div>
+      <button class="btn btn-outline btn-sm" style="margin-top:12px" onclick="showToast('📝 Essay guide loaded!')">Open Guide</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- WALLET PAGE -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="page" id="page-wallet">
+  <div class="section-header" style="margin-bottom:20px">
+    <div class="section-title" style="font-size:1.3rem">💳 Student Wallet</div>
+  </div>
+
+  <div class="wallet-hero">
+    <div style="position:relative;z-index:1">
+      <div class="wallet-label">Available Balance</div>
+      <div class="wallet-amount">₦4,200.00</div>
+      <div style="font-size:.78rem;opacity:.6;margin-top:4px">CampusConnect Wallet · Adebayo Okafor</div>
+      <div class="wallet-actions">
+        <button class="wallet-action-btn" onclick="showToast('💳 Fund wallet — bank transfer, card or USSD')">⬆️ Fund Wallet</button>
+        <button class="wallet-action-btn" onclick="showToast('💸 Withdrawal to bank account')">⬇️ Withdraw</button>
+        <button class="wallet-action-btn" onclick="showToast('📤 Transfer to another student')">↔️ Transfer</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid grid-3" style="margin-bottom:24px">
+    <div class="card" style="text-align:center"><div style="font-size:1.3rem;margin-bottom:6px">💰</div><div style="font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:800;color:var(--green)">₦18,500</div><div style="font-size:.78rem;color:var(--text-3)">Total Earned</div></div>
+    <div class="card" style="text-align:center"><div style="font-size:1.3rem;margin-bottom:6px">🛒</div><div style="font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:800;color:var(--red)">₦14,300</div><div style="font-size:.78rem;color:var(--text-3)">Total Spent</div></div>
+    <div class="card" style="text-align:center"><div style="font-size:1.3rem;margin-bottom:6px">📊</div><div style="font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:800;color:var(--blue-600)">12</div><div style="font-size:.78rem;color:var(--text-3)">Transactions</div></div>
+  </div>
+
+  <div class="section-header"><div class="section-title" style="font-size:1rem">Transaction History</div></div>
+  <div class="tx-list">
+    <div class="tx-item"><div class="tx-icon" style="background:rgba(16,185,129,.12)">💰</div><div class="tx-info"><div class="tx-title">Assignment Help — Differential Equations</div><div class="tx-date">Today, 2:34 PM · Received from Seun Obi</div></div><div class="tx-amount cr">+₦3,500</div></div>
+    <div class="tx-item"><div class="tx-icon" style="background:rgba(239,68,68,.12)">🛒</div><div class="tx-info"><div class="tx-title">Marketplace Purchase — Engineering Maths</div><div class="tx-date">Yesterday, 11:20 AM · Paid to Ngozi K.</div></div><div class="tx-amount dr">-₦5,500</div></div>
+    <div class="tx-item"><div class="tx-icon" style="background:rgba(59,130,246,.12)">⚡</div><div class="tx-info"><div class="tx-title">Service Payment — Graphic Design Logo</div><div class="tx-date">March 11, 4:00 PM · Received from Tunde K.</div></div><div class="tx-amount cr">+₦2,000</div></div>
+    <div class="tx-item"><div class="tx-icon" style="background:rgba(16,185,129,.12)">💰</div><div class="tx-info"><div class="tx-title">Wallet Funded — Bank Transfer</div><div class="tx-date">March 10, 9:15 AM</div></div><div class="tx-amount cr">+₦10,000</div></div>
+    <div class="tx-item"><div class="tx-icon" style="background:rgba(245,158,11,.12)">📤</div><div class="tx-info"><div class="tx-title">Transfer — Sent to Chidi Bosah</div><div class="tx-date">March 9, 3:45 PM</div></div><div class="tx-amount dr">-₦7,000</div></div>
+    <div class="tx-item"><div class="tx-icon" style="background:rgba(239,68,68,.12)">⚡</div><div class="tx-info"><div class="tx-title">Service Payment — Laundry Service</div><div class="tx-date">March 8, 8:00 AM · Paid to Tunde K.</div></div><div class="tx-amount dr">-₦1,800</div></div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- NOTIFICATIONS PAGE -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="page" id="page-notifications">
+  <div class="section-header" style="margin-bottom:20px">
+    <div class="section-title" style="font-size:1.3rem">🔔 Notifications</div>
+    <button class="btn btn-secondary btn-sm" onclick="showToast('✓ All marked as read')">Mark all read</button>
+  </div>
+  <div class="card" style="padding:0;overflow:hidden">
+    <div class="notif-list">
+      <div class="notif-item unread"><div class="notif-dot2"></div><div><div class="notif-text"><strong>Chidi Bosah</strong> accepted your Python Flask assignment. Chat to discuss requirements.</div><div class="notif-time">2 minutes ago</div></div></div>
+      <div class="notif-item unread"><div class="notif-dot2"></div><div><div class="notif-text"><strong>₦3,500</strong> has been added to your wallet from Seun Obi for assignment completion.</div><div class="notif-time">1 hour ago</div></div></div>
+      <div class="notif-item unread"><div class="notif-dot2"></div><div><div class="notif-text"><strong>Funke Kalu</strong> left a ⭐⭐⭐⭐⭐ review on your essay writing service: "Outstanding work!"</div><div class="notif-time">3 hours ago</div></div></div>
+      <div class="notif-item unread"><div class="notif-dot2"></div><div><div class="notif-text">Your listing <strong>MacBook Air M1</strong> has received 8 new views and 2 save(s).</div><div class="notif-time">5 hours ago</div></div></div>
+      <div class="notif-item unread"><div class="notif-dot2"></div><div><div class="notif-text"><strong>Study material alert:</strong> New MTH 201 past questions uploaded by Fatima Aliyu.</div><div class="notif-time">6 hours ago</div></div></div>
+      <div class="notif-item"><div style="width:8px;flex-shrink:0"></div><div><div class="notif-text"><strong>Tunde Kolade</strong> sent you a message about the MacBook listing.</div><div class="notif-time">Yesterday, 4:32 PM</div></div></div>
+      <div class="notif-item"><div style="width:8px;flex-shrink:0"></div><div><div class="notif-text">Your <strong>Lost ID Card</strong> post got 3 responses. Check your messages!</div><div class="notif-time">Yesterday, 2:10 PM</div></div></div>
+      <div class="notif-item"><div style="width:8px;flex-shrink:0"></div><div><div class="notif-text">You earned the <strong>⭐ Top Helper</strong> badge based on your recent activity!</div><div class="notif-time">2 days ago</div></div></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- PROFILE PAGE -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="page" id="page-profile">
+  <div class="profile-card">
+    <div class="profile-banner">
+      <div style="position:absolute;bottom:0;right:20px;padding-bottom:8px;display:flex;gap:8px">
+        <button class="btn btn-sm" style="background:rgba(255,255,255,.2);color:white;border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(8px)" onclick="showToast('✏️ Edit profile')">✏️ Edit Profile</button>
+      </div>
+    </div>
+    <div class="profile-info">
+      <div class="profile-avatar">AO</div>
+      <div class="profile-name">Adebayo Okafor</div>
+      <div class="profile-handle">@adebayo.okafor · CSC 300 · University of Lagos</div>
+      <div class="profile-tags">
+        <span class="badge badge-blue">✓ Verified Student</span>
+        <span class="badge badge-green">⭐ Top Helper</span>
+        <span class="badge badge-purple">🚀 Power Seller</span>
+        <span class="badge badge-orange">🔥 5-Star Rated</span>
+      </div>
+      <div style="font-size:.82rem;color:var(--text-2);max-width:480px;line-height:1.6">
+        Final year Computer Science student passionate about web development and algorithms. Available for academic help, coding projects, and tech consulting.
+      </div>
+      <div style="margin-top:10px">
+        <div style="display:flex;justify-content:space-between;font-size:.75rem;color:var(--text-3);margin-bottom:4px"><span>Reputation Score</span><span>4.8 / 5.0</span></div>
+        <div class="rep-bar"><div class="rep-fill" style="width:96%"></div></div>
+      </div>
+      <div class="profile-stats">
+        <div class="profile-stat"><div class="profile-stat-val">24</div><div class="profile-stat-lbl">Reviews</div></div>
+        <div class="profile-stat"><div class="profile-stat-val">18</div><div class="profile-stat-lbl">Helped</div></div>
+        <div class="profile-stat"><div class="profile-stat-val">5</div><div class="profile-stat-lbl">Listed</div></div>
+        <div class="profile-stat"><div class="profile-stat-val">₦18.5k</div><div class="profile-stat-lbl">Earned</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" onclick="switchProfileTab(this,'tab-activity')">Activity</div>
+    <div class="tab" onclick="switchProfileTab(this,'tab-listings')">My Listings</div>
+    <div class="tab" onclick="switchProfileTab(this,'tab-reviews')">Reviews</div>
+    <div class="tab" onclick="switchProfileTab(this,'tab-settings')">Settings</div>
+  </div>
+
+  <div id="tab-activity">
+    <div style="display:flex;flex-direction:column">
+      <div class="feed-item"><div class="feed-avatar">📚</div><div><div class="feed-content">Accepted <strong>Differential Equations HW #4</strong> assignment — ₦4,500</div><div class="feed-time">2 hours ago</div></div></div>
+      <div class="feed-item"><div class="feed-avatar">💰</div><div><div class="feed-content">Received payment of <strong>₦3,500</strong> for completing Calculus HW</div><div class="feed-time">5 hours ago</div></div></div>
+      <div class="feed-item"><div class="feed-avatar">⭐</div><div><div class="feed-content">Received 5-star review from <strong>Funke Kalu</strong>: "Excellent work!"</div><div class="feed-time">1 day ago</div></div></div>
+      <div class="feed-item" style="border:none"><div class="feed-avatar">📦</div><div><div class="feed-content">Listed <strong>MacBook Air M1</strong> on Marketplace for ₦480,000</div><div class="feed-time">3 days ago</div></div></div>
+    </div>
+  </div>
+  <div id="tab-listings" style="display:none">
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--bg3);border-radius:10px"><div style="font-size:1.5rem">💻</div><div style="flex:1"><div style="font-weight:600;font-size:.85rem">MacBook Air M1</div><div style="font-size:.75rem;color:var(--text-3)">Marketplace · ₦480,000 · 8 views</div></div><span class="badge badge-green">Active</span></div>
+      <div style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--bg3);border-radius:10px"><div style="font-size:1.5rem">✍️</div><div style="flex:1"><div style="font-weight:600;font-size:.85rem">Essay Writing Service</div><div style="font-size:.75rem;color:var(--text-3)">Services · ₦2,000/essay · 38 reviews</div></div><span class="badge badge-blue">Active</span></div>
+    </div>
+  </div>
+  <div id="tab-reviews" style="display:none">
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div class="card"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px"><div style="display:flex;align-items:center;gap:8px"><div class="avatar" style="width:28px;height:28px;font-size:.7rem;background:linear-gradient(135deg,#8b5cf6,#ec4899)">FK</div><span style="font-size:.82rem;font-weight:600">Funke Kalu</span></div><span style="color:var(--orange)">★★★★★</span></div><p style="font-size:.82rem;color:var(--text-2)">Outstanding essay work! Exceeded all expectations. Will hire again for sure. Very professional and delivered on time.</p><div style="font-size:.72rem;color:var(--text-4);margin-top:6px">Essay Writing · March 11</div></div>
+      <div class="card"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px"><div style="display:flex;align-items:center;gap:8px"><div class="avatar" style="width:28px;height:28px;font-size:.7rem">SO</div><span style="font-size:.82rem;font-weight:600">Seun Obi</span></div><span style="color:var(--orange)">★★★★★</span></div><p style="font-size:.82rem;color:var(--text-2)">Helped me understand all the calculus problems. Explanations were crystal clear. Highly recommended!</p><div style="font-size:.72rem;color:var(--text-4);margin-top:6px">Assignment Help · March 9</div></div>
+    </div>
+  </div>
+  <div id="tab-settings" style="display:none">
+    <div class="card">
+      <div class="section-title" style="font-size:.95rem;margin-bottom:16px">Account Settings</div>
+      <div class="form-group"><label class="form-label">Full Name</label><input type="text" class="form-input" value="Adebayo Okafor"></div>
+      <div class="form-group"><label class="form-label">Department</label><input type="text" class="form-input" value="Computer Science"></div>
+      <div class="form-group"><label class="form-label">Level</label><select class="form-select"><option>300 Level</option><option>100 Level</option><option>200 Level</option><option>400 Level</option><option>500 Level</option></select></div>
+      <div class="form-group"><label class="form-label">Bio</label><textarea class="form-textarea">Final year Computer Science student passionate about web development and algorithms.</textarea></div>
+      <button class="btn btn-primary" onclick="showToast('✅ Profile updated!')">Save Changes</button>
+    </div>
+  </div>
+</div>
+
+
+</main><!-- end main -->
+
+<!-- ─── MODALS ─────────────────────────────────────── -->
+<div class="modal-overlay" id="modal-postAssignment">
+  <div class="modal">
+    <div class="modal-header"><div class="modal-title">📚 Post Assignment Request</div><button class="modal-close" onclick="closeModal('postAssignment')">✕</button></div>
+    <div class="form-group"><label class="form-label">Subject / Course</label><select class="form-select"><option>Select Subject</option><option>Mathematics</option><option>Computer Science</option><option>Physics</option><option>Economics</option><option>Engineering</option><option>Law</option><option>Chemistry</option></select></div>
+    <div class="form-group"><label class="form-label">Assignment Title</label><input type="text" class="form-input" placeholder="e.g. Calculus Problem Set 3"></div>
+    <div class="form-group"><label class="form-label">Description</label><textarea class="form-textarea" placeholder="Describe what you need help with in detail…"></textarea></div>
+    <div class="grid grid-2" style="gap:12px">
+      <div class="form-group" style="margin:0"><label class="form-label">Reward (₦)</label><input type="number" class="form-input" placeholder="e.g. 3000"></div>
+      <div class="form-group" style="margin:0"><label class="form-label">Deadline</label><input type="datetime-local" class="form-input"></div>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:20px">
+      <button class="btn btn-secondary" style="flex:1" onclick="closeModal('postAssignment')">Cancel</button>
+      <button class="btn btn-primary" style="flex:1" onclick="submitForm('postAssignment')">Post Assignment</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-sellItem">
+  <div class="modal">
+    <div class="modal-header"><div class="modal-title">🛍️ List Item for Sale</div><button class="modal-close" onclick="closeModal('sellItem')">✕</button></div>
+    <div class="form-group"><label class="form-label">Category</label><select class="form-select"><option>Select Category</option><option>Books</option><option>Electronics</option><option>Hostel Items</option><option>Clothes</option><option>Gadgets</option><option>Others</option></select></div>
+    <div class="form-group"><label class="form-label">Item Title</label><input type="text" class="form-input" placeholder="e.g. MacBook Air M1 2020"></div>
+    <div class="form-group"><label class="form-label">Description</label><textarea class="form-textarea" placeholder="Describe condition, specs, reason for selling…"></textarea></div>
+    <div class="grid grid-2" style="gap:12px">
+      <div class="form-group" style="margin:0"><label class="form-label">Price (₦)</label><input type="number" class="form-input" placeholder="Price"></div>
+      <div class="form-group" style="margin:0"><label class="form-label">Location</label><input type="text" class="form-input" placeholder="e.g. Hall 5"></div>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:20px">
+      <button class="btn btn-secondary" style="flex:1" onclick="closeModal('sellItem')">Cancel</button>
+      <button class="btn btn-primary" style="flex:1" onclick="submitForm('sellItem')">List Item</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-uploadMaterial">
+  <div class="modal">
+    <div class="modal-header"><div class="modal-title">📄 Upload Study Material</div><button class="modal-close" onclick="closeModal('uploadMaterial')">✕</button></div>
+    <div class="form-group"><label class="form-label">Course Code & Title</label><input type="text" class="form-input" placeholder="e.g. MTH 201 – Calculus"></div>
+    <div class="form-group"><label class="form-label">Material Type</label><select class="form-select"><option>Past Questions</option><option>Lecture Notes</option><option>Textbook</option><option>Assignment Solution</option><option>Summary/Study Guide</option></select></div>
+    <div class="form-group"><label class="form-label">Department</label><select class="form-select"><option>Computer Science</option><option>Mathematics</option><option>Engineering</option><option>Economics</option><option>Law</option><option>Sciences</option></select></div>
+    <div class="form-group"><label class="form-label">Upload File (PDF, DOC)</label>
+      <div style="border:2px dashed var(--border);border-radius:10px;padding:24px;text-align:center;cursor:pointer;color:var(--text-3);font-size:.85rem" onclick="showToast('📁 File picker opening...')">
+        <div style="font-size:1.5rem;margin-bottom:6px">📁</div>
+        Click to upload or drag & drop<br><span style="font-size:.72rem">PDF, DOC, PPT up to 50MB</span>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:16px">
+      <button class="btn btn-secondary" style="flex:1" onclick="closeModal('uploadMaterial')">Cancel</button>
+      <button class="btn btn-primary" style="flex:1" onclick="submitForm('uploadMaterial')">Upload Material</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-offerService">
+  <div class="modal">
+    <div class="modal-header"><div class="modal-title">⚡ Offer a Service</div><button class="modal-close" onclick="closeModal('offerService')">✕</button></div>
+    <div class="form-group"><label class="form-label">Service Category</label><select class="form-select"><option>Academic Help</option><option>Graphic Design</option><option>Coding/Tech</option><option>Laundry</option><option>Personal Grooming</option><option>Printing/Typing</option><option>Other</option></select></div>
+    <div class="form-group"><label class="form-label">Service Title</label><input type="text" class="form-input" placeholder="e.g. I will write academic essays for you"></div>
+    <div class="form-group"><label class="form-label">Description</label><textarea class="form-textarea" placeholder="Describe what you offer, your experience, turnaround time…"></textarea></div>
+    <div class="form-group"><label class="form-label">Starting Price (₦)</label><input type="number" class="form-input" placeholder="e.g. 2000"></div>
+    <div style="display:flex;gap:10px;margin-top:16px">
+      <button class="btn btn-secondary" style="flex:1" onclick="closeModal('offerService')">Cancel</button>
+      <button class="btn btn-primary" style="flex:1" onclick="submitForm('offerService')">Create Listing</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-lostItem">
+  <div class="modal">
+    <div class="modal-header"><div class="modal-title">📢 Report Lost Item</div><button class="modal-close" onclick="closeModal('lostItem')">✕</button></div>
+    <div class="form-group"><label class="form-label">Item Name</label><input type="text" class="form-input" placeholder="e.g. Student ID Card, Laptop Bag"></div>
+    <div class="form-group"><label class="form-label">Description</label><textarea class="form-textarea" placeholder="Describe the item — color, brand, identifiable features…"></textarea></div>
+    <div class="form-group"><label class="form-label">Last Seen Location</label><input type="text" class="form-input" placeholder="e.g. Main Library, Lecture Hall 3"></div>
+    <div class="form-group"><label class="form-label">Reward Offered (₦) — optional</label><input type="number" class="form-input" placeholder="0"></div>
+    <div style="display:flex;gap:10px;margin-top:16px">
+      <button class="btn btn-secondary" style="flex:1" onclick="closeModal('lostItem')">Cancel</button>
+      <button class="btn btn-danger" style="flex:1" onclick="submitForm('lostItem')">📢 Report Lost</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-foundItem">
+  <div class="modal">
+    <div class="modal-header"><div class="modal-title">✅ I Found Something</div><button class="modal-close" onclick="closeModal('foundItem')">✕</button></div>
+    <div class="form-group"><label class="form-label">Item Name</label><input type="text" class="form-input" placeholder="e.g. Phone, Keys, ID Card"></div>
+    <div class="form-group"><label class="form-label">Description</label><textarea class="form-textarea" placeholder="Describe what you found without revealing all details (for verification)…"></textarea></div>
+    <div class="form-group"><label class="form-label">Found Location</label><input type="text" class="form-input" placeholder="e.g. Block C Hostel Staircase"></div>
+    <div class="form-group"><label class="form-label">Where is it now?</label><input type="text" class="form-input" placeholder="e.g. With me / Deposited at security post"></div>
+    <div style="display:flex;gap:10px;margin-top:16px">
+      <button class="btn btn-secondary" style="flex:1" onclick="closeModal('foundItem')">Cancel</button>
+      <button class="btn btn-success" style="flex:1" onclick="submitForm('foundItem')">✅ Post Found Item</button>
+    </div>
+  </div>
+</div>
+
+<!-- Mobile Bottom Nav -->
+<nav class="mobile-bottom-nav">
+  <a onclick="showPage('home',null)">
+    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+    Home
+  </a>
+  <a onclick="showPage('assignments',null)">
+    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>
+    Assign.
+  </a>
+  <a onclick="showPage('market',null)">
+    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>
+    Market
+  </a>
+  <a onclick="showPage('messages',null)">
+    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+    Chat
+  </a>
+  <a onclick="showPage('profile',null)">
+    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    Profile
+  </a>
+</nav>
+
+<!-- Toast -->
+<div id="toast" style="
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);
+  background:var(--blue-900);color:white;padding:12px 22px;border-radius:12px;
+  font-size:.875rem;font-weight:500;z-index:1000;box-shadow:var(--shadow-xl);
+  transition:transform .4s cubic-bezier(.34,1.56,.64,1);white-space:nowrap;
+  pointer-events:none;max-width:90vw;
+"></div>
+
+<script>
+// ── PAGE NAVIGATION ──────────────────────────────────
+function showPage(id, navEl) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const page = document.getElementById('page-' + id);
+  if (page) page.classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  if (navEl) navEl.classList.add('active');
+  const titles = {
+    home:'Home', dashboard:'Dashboard', assignments:'Assignment Help',
+    market:'Marketplace', study:'Study Materials', services:'Student Services',
+    lostfound:'Lost & Found', messages:'Messages', ai:'AI Assistant',
+    wallet:'Wallet', notifications:'Notifications', profile:'My Profile'
+  };
+  const el = document.getElementById('topbarTitle');
+  if (el) el.innerHTML = (titles[id]||id) + ' <span>↗</span>';
+  if (window.innerWidth < 900) closeSidebar();
+}
+
+// ── SIDEBAR TOGGLE ────────────────────────────────────
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('sidebarOverlay').classList.toggle('open');
+}
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sidebarOverlay').classList.remove('open');
+}
+
+// ── THEME ─────────────────────────────────────────────
+function toggleTheme() {
+  const html = document.documentElement;
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  document.getElementById('themeBtn').textContent = isDark ? '🌙' : '☀️';
+}
+
+// ── MODALS ────────────────────────────────────────────
+function openModal(id) {
+  document.getElementById('modal-' + id).classList.add('open');
+}
+function closeModal(id) {
+  document.getElementById('modal-' + id).classList.remove('open');
+}
+document.querySelectorAll('.modal-overlay').forEach(o => {
+  o.addEventListener('click', e => { if (e.target === o) o.classList.remove('open'); });
+});
+
+function submitForm(id) {
+  closeModal(id);
+  const msgs = {
+    postAssignment: '🎉 Assignment posted! Students will respond soon.',
+    sellItem: '🛍️ Item listed on marketplace!',
+    uploadMaterial: '📄 Study material uploaded successfully!',
+    offerService: '⚡ Service listing created!',
+    lostItem: '📢 Lost item reported. Check messages for responses.',
+    foundItem: '✅ Found item posted. Owner will be notified.',
+  };
+  showToast(msgs[id] || '✅ Submitted!');
+}
+
+// ── TOAST ─────────────────────────────────────────────
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.transform = 'translateX(-50%) translateY(0)';
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    t.style.transform = 'translateX(-50%) translateY(80px)';
+  }, 3200);
+}
+
+// ── TABS ──────────────────────────────────────────────
+document.querySelectorAll('.tabs').forEach(tabs => {
+  tabs.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+    });
+  });
+});
+function switchProfileTab(tabEl, tabId) {
+  document.querySelectorAll('#page-profile .tabs .tab').forEach(t => t.classList.remove('active'));
+  tabEl.classList.add('active');
+  ['tab-activity','tab-listings','tab-reviews','tab-settings'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.style.display = id === tabId ? 'block' : 'none';
+  });
+}
+
+// ── CHAT ──────────────────────────────────────────────
+function sendChatMessage() {
+  const input = document.getElementById('chatInput');
+  const text = input.value.trim();
+  if (!text) return;
+  const msgs = document.getElementById('chatMessages');
+  const msgEl = document.createElement('div');
+  msgEl.className = 'msg sent';
+  msgEl.innerHTML = `
+    <div class="avatar" style="width:26px;height:26px;font-size:.65rem;flex-shrink:0">AO</div>
+    <div><div class="msg-bubble">${text}</div><div class="msg-time">Just now</div></div>`;
+  const typingEl = msgs.querySelector('.msg + .msg + .msg + .msg + div');
+  if (typingEl) msgs.insertBefore(msgEl, typingEl);
+  else msgs.appendChild(msgEl);
+  input.value = '';
+  msgs.scrollTop = msgs.scrollHeight;
+}
+function sendMessage(e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendChatMessage(); } }
+
+// Typing indicator animation
+let dotCount = 0;
+setInterval(() => {
+  const el = document.getElementById('typingDots');
+  if (el) { dotCount = (dotCount + 1) % 4; el.textContent = '.'.repeat(dotCount + 1); }
+}, 500);
+
+// ── AI ASSISTANT (Simulated) ──────────────────────────
+const aiAnswers = [
+  "The chain rule states that if y = f(g(x)), then dy/dx = f'(g(x)) × g'(x). In simpler terms: differentiate the outer function and multiply by the derivative of the inner function. For example, if y = sin(x²), then dy/dx = cos(x²) × 2x.",
+  "Object-Oriented Programming (OOP) is a paradigm based on the concept of 'objects' that contain data (attributes) and code (methods). The four key principles are: Encapsulation (bundling data and methods), Inheritance (extending classes), Polymorphism (same interface, different implementations), and Abstraction (hiding complexity).",
+  "Nigerian independence was achieved on October 1, 1960, when Nigeria gained independence from British colonial rule. The first Prime Minister was Tafawa Balewa and the Governor-General was Nnamdi Azikiwe. Nigeria became a republic on October 1, 1963.",
+  "Newton's Second Law of Motion states that Force = Mass × Acceleration (F = ma). This means the acceleration of an object depends on the net force applied to it and is inversely proportional to its mass. A larger force produces greater acceleration; a larger mass produces less acceleration for the same force.",
+  "Supply and demand is a fundamental economic model. The demand curve slopes downward (as price increases, quantity demanded decreases) while the supply curve slopes upward (as price increases, quantity supplied increases). Equilibrium occurs where they intersect — this sets the market price."
+];
+let aiIdx = 0;
+
+function askAI(type) {
+  const inputId = type === 'main' ? 'mainAiInput' : 'studyAiInput';
+  const responseId = type === 'main' ? 'mainAiResponse' : 'studyAiResponse';
+  const input = document.getElementById(inputId);
+  const response = document.getElementById(responseId);
+  if (!input.value.trim()) { showToast('💡 Type a question first!'); return; }
+  response.style.display = 'block';
+  response.classList.remove('show');
+  response.innerHTML = '<span style="color:var(--text-4)">🤖 AI is thinking…</span>';
+  setTimeout(() => {
+    response.innerHTML = '🤖 <strong>AI Answer:</strong><br><br>' + aiAnswers[aiIdx % aiAnswers.length];
+    response.classList.add('show');
+    aiIdx++;
+  }, 1200);
+}
+
+function setAiPrompt(text) {
+  const input = document.getElementById('mainAiInput');
+  if (input) { input.value = text; input.focus(); }
+}
+
+// ── INIT ──────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  // Animate stat values
+  document.querySelectorAll('.stat-value').forEach(el => {
+    const text = el.textContent;
+    if (!text.includes('₦') && !text.includes('.')) {
+      const target = parseInt(text.replace(/,/g,''));
+      if (!isNaN(target)) {
+        let current = 0;
+        const step = Math.max(1, Math.floor(target / 40));
+        const interval = setInterval(() => {
+          current = Math.min(current + step, target);
+          el.textContent = current.toLocaleString();
+          if (current >= target) clearInterval(interval);
+        }, 30);
+      }
+    }
+  });
+});
+</script>
+</body>
+</html>
